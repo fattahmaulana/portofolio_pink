@@ -78,22 +78,17 @@
     {
       "jenis": "linkedin",
       "label": "LinkedIn",
-      "url": "https://www.linkedin.com/"
+      "url": "https://www.linkedin.com/in/geva-arilla-putriana"
     },
     {
       "jenis": "instagram",
       "label": "Instagram",
-      "url": "https://www.instagram.com/"
+      "url": "https://www.instagram.com/gevaarilla_"
     },
     {
       "jenis": "email",
       "label": "Email",
-      "url": "mailto:halo@contoh.com"
-    },
-    {
-      "jenis": "behance",
-      "label": "Behance",
-      "url": "https://www.behance.net/"
+      "url": "mailto:gevaarilla@gmail.com"
     }
   ],
   "pita": [
@@ -105,10 +100,6 @@
     {
       "id": "web-design",
       "nama": "Web design"
-    },
-    {
-      "id": "social-media",
-      "nama": "Social media"
     },
     {
       "id": "akuntansi",
@@ -151,33 +142,6 @@
       "tampil": true
     },
     {
-      "id": "feed-piknik",
-      "judul": "Feed piknik",
-      "kategori": "social-media",
-      "tahun": "2026",
-      "peran": "Desain konten",
-      "ringkas": "Sembilan postingan dengan tema piknik.",
-      "isi": "Project contoh. Ceritakan ide konten dan jadwal unggahnya.",
-      "sampul": "img/contoh/sosmed-1.webp",
-      "galeri": [
-        {
-          "src": "img/contoh/sosmed-1b.webp",
-          "alt": "Susunan feed"
-        }
-      ],
-      "alat": [
-        "Canva",
-        "Lightroom"
-      ],
-      "tautan": [
-        {
-          "label": "Lihat Instagram",
-          "url": "https://www.instagram.com/"
-        }
-      ],
-      "tampil": true
-    },
-    {
       "id": "laporan-kas",
       "judul": "Laporan kas toko",
       "kategori": "akuntansi",
@@ -194,43 +158,6 @@
       ],
       "alat": [
         "Excel"
-      ],
-      "tautan": [],
-      "tampil": true
-    },
-    {
-      "id": "toko-bunga",
-      "judul": "Toko bunga",
-      "kategori": "web-design",
-      "tahun": "2025",
-      "peran": "Desain landing page",
-      "ringkas": "Landing page untuk pesanan buket.",
-      "isi": "Project contoh. Jelaskan masalah pengunjung dan solusi desainmu.",
-      "sampul": "img/contoh/web-2.webp",
-      "galeri": [],
-      "alat": [
-        "Figma"
-      ],
-      "tautan": [
-        {
-          "label": "Buka prototipe",
-          "url": "https://www.figma.com/"
-        }
-      ],
-      "tampil": true
-    },
-    {
-      "id": "promo-cupcake",
-      "judul": "Promo cupcake",
-      "kategori": "social-media",
-      "tahun": "2025",
-      "peran": "Poster dan caption",
-      "ringkas": "Poster promo untuk satu akhir pekan.",
-      "isi": "Project contoh. Tulis target promo dan hasilnya.",
-      "sampul": "img/contoh/sosmed-2.webp",
-      "galeri": [],
-      "alat": [
-        "Illustrator"
       ],
       "tautan": [],
       "tampil": true
