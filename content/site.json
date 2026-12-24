@@ -4,29 +4,29 @@
     "deskripsi": "Portofolio web design, social media, dan akuntansi. Lihat project, pendidikan, dan kontak."
   },
   "profil": {
-    "nama": "Geva Arilla",
+    "nama": "Geva Arilla Putriana",
     "peran": "Orang Sukses",
-    "foto": "uploads/foto-b480eb7ef7.webp",
+    "foto": "uploads/3a721c4e-d86c-4fa4-b74a-56143be277a3-5f42c487a7.png",
     "bio": "Saya merancang web dan konten yang rapi. Saya juga terbiasa mengurus catatan keuangan.",
     "lokasi": "Indonesia",
     "status": "Terbuka untuk project baru",
-    "email": "halo@contoh.com"
+    "email": "gevaarilla@gmail.com"
   },
   "pendidikan": [
     {
-      "tempat": "Universitas Contoh",
-      "bidang": "Desain Komunikasi Visual",
-      "tahun": "2024 - sekarang"
+      "tempat": "POLITEKNIK NEGERI SEMARANG",
+      "bidang": "AKUNTANSI - D IV KOMPUTERISASI AKUNTANSI",
+      "tahun": "2022-2026"
     },
     {
-      "tempat": "SMK Negeri Contoh",
-      "bidang": "Akuntansi",
-      "tahun": "2021 - 2024"
+      "tempat": "SMA NEGERI 1 KALIWUNGU",
+      "bidang": "IPA",
+      "tahun": "2019-2022"
     }
   ],
   "pengalaman": [
     {
-      "tempat": "Studio Contoh",
+      "tempat": "",
       "bidang": "Magang desain web",
       "tahun": "2025"
     },
