@@ -1,6 +1,7 @@
 // Menyusun seluruh halaman dari content/site.json.
 // Berkas ini dipakai dua kali: saat build di Vercel dan saat pratinjau di halaman admin.
 import {ikon} from './ikon.mjs';
+import {HURUF} from './huruf.mjs';
 
 export const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 // Hanya izinkan alamat yang aman
@@ -22,7 +23,6 @@ function kepala(d){return `<header class="pulau" id="pulau">
 function pembuka(d){return `<section class="hero" id="beranda">
   <h1>Portofolio ${esc(d.profil.nama)}, ${esc(d.profil.peran)}</h1>
   <canvas id="scene" role="img" aria-label="Huruf 3D pink bertuliskan portofolio di padang rumput yang bergoyang"></canvas>
-  <p class="tip"><span>Sentuh hurufnya, klik rumputnya</span></p>
 </section>`}
 
 const baris=(l,x)=>`<div class="br"><dt>${l}</dt><dd>${x}</dd></div>`;
@@ -34,17 +34,17 @@ function tentang(d){const p=d.profil,foto=gambar(p.foto);
     ['keahlian','Keahlian',`<dl>${(d.keahlian||[]).map(k=>baris(esc(k.nama),`<ul class="alat">${(k.isi||[]).map(i=>`<li>${esc(i)}</li>`).join('')}</ul>`)).join('')}</dl>`]];
   return `<section id="tentang" aria-label="Tentang saya">
   <div class="stage" id="stage">
-    <picture><source media="(max-width:600px)" srcset="img/piknik-ponsel.webp"><source media="(max-width:1099px)" srcset="img/piknik-tinggi.webp"><img class="bg" srcset="img/piknik-lebar-s.webp 1600w, img/piknik-lebar.webp 2560w" sizes="100vw" src="img/piknik-lebar.webp" alt="Kain piknik kotak pink di atas rumput, dengan map kertas, kamera digital pink, stroberi, dan kue hati" loading="lazy" decoding="async"></picture>
+    <picture><source media="(max-width:600px)" srcset="img/piknik-ponsel.webp"><source media="(max-width:1099px)" srcset="img/piknik-tinggi.webp"><img class="bg" srcset="img/piknik-lebar-s.webp 1360w, img/piknik-lebar.webp 2048w" sizes="100vw" src="img/piknik-lebar-s.webp" alt="Kain piknik kotak pink di atas rumput, dengan map kertas, kamera digital pink, stroberi, dan kue hati" decoding="async" fetchpriority="low"></picture>
     <div class="paper">
       <div class="tabs" role="tablist" aria-label="Tentang saya">${hal.map((h,i)=>`<button role="tab" type="button" id="t-${h[0]}" aria-controls="h-${h[0]}" aria-selected="${!i}"${i?' tabindex="-1"':''}>${h[1]}</button>`).join('')}</div>
-      <div class="lembar" id="lembar">${hal.map((h,i)=>`<div class="hal" role="tabpanel" id="h-${h[0]}" aria-labelledby="t-${h[0]}"${i?' hidden':''} data-lenis-prevent-touch>${h[2]}</div>`).join('')}</div>
+      <img class="jepit" id="jepit" alt="" loading="lazy"><div class="lembar" id="lembar">${hal.map((h,i)=>`<div class="hal" role="tabpanel" id="h-${h[0]}" aria-labelledby="t-${h[0]}"${i?' hidden':''}>${h[2]}</div>`).join('')}</div>
       <div class="note"><strong>Tekan kameranya!</strong><span>Tarik sudut foto untuk memutar. Ketuk untuk membalik.</span><button type="button" id="jepret">Jepret</button></div>
     </div>
     <div id="fotos"></div>
     <div class="cam" id="cam" aria-hidden="true"><picture><source media="(max-width:1099px)" srcset="img/kamera-tinggi.webp"><img src="img/kamera-lebar.webp" alt="" loading="lazy"></picture></div>
     <button class="press" id="press" type="button" aria-label="Jepret dan cetak foto"></button>
     <div class="flash" id="flash"></div>
-    <img class="semak" src="img/semak.webp" alt=""><img class="buket a" src="img/buket.webp" alt="" loading="lazy"><img class="buket b" src="img/buket.webp" alt="" loading="lazy">
+    <img class="semak" srcset="img/semak-s.webp 1000w, img/semak.webp 1700w" sizes="(max-width:600px) 187vw, 121vw" src="img/semak-s.webp" alt="" decoding="async"><img class="buket a" src="img/buket.webp" alt="" loading="lazy"><img class="buket b" src="img/buket.webp" alt="" loading="lazy">
   </div>
 </section>`}
 
@@ -61,7 +61,7 @@ function project(d){const kat=Object.fromEntries((d.kategori||[]).map(k=>[k.id,k
   <div class="grid" id="grid">${P.map((p,i)=>`
     <a class="kp s${L[i]}" href="#p-${esc(p.id)}" data-id="${esc(p.id)}" data-k="${esc(p.kategori)}"><span class="gb">${gambar(p.sampul)?`<img src="${gambar(p.sampul)}" alt="" loading="lazy" decoding="async">`:''}</span><span class="kt"><strong>${esc(p.judul)}</strong><small>${esc(kat[p.kategori]||'')}${p.tahun?`, ${esc(p.tahun)}`:''}</small></span><span class="pn">${ikon('arrow')}</span></a>`).join('')}
   </div></div></section>
-<dialog class="rinci" id="rinci" aria-labelledby="rj"><div class="gulir" id="gulir" data-lenis-prevent tabindex="-1"></div><button class="tutup" type="button" id="tutup" aria-label="Tutup">${ikon('close')}</button></dialog>`}
+<dialog class="rinci" id="rinci" aria-labelledby="rj"><div class="gulir" id="gulir" tabindex="-1"></div><button class="tutup" type="button" id="tutup" aria-label="Tutup">${ikon('close')}</button></dialog>`}
 
 // Isi lembar detail project. Dipakai juga di browser lewat <template>.
 function rinci(d){const kat=Object.fromEntries((d.kategori||[]).map(k=>[k.id,k.nama])),P=(d.project||[]).filter(p=>p.tampil!==false);
@@ -74,13 +74,14 @@ function rinci(d){const kat=Object.fromEntries((d.kategori||[]).map(k=>[k.id,k.n
   <div class="gl">${g.map((x,k)=>`<figure><img src="${gambar(x.src)}" alt="${esc(x.alt)}"${k?' loading="lazy"':''}>${k&&x.alt?`<figcaption>${esc(x.alt)}</figcaption>`:''}</figure>`).join('')}</div>
   ${P.length>1?`<a class="lanjut" href="#p-${esc(n.id)}" data-id="${esc(n.id)}"><span>Project berikutnya</span><strong>${esc(n.judul)}</strong>${ikon('arrow')}</a>`:''}</article></template>`}).join('\n')}
 
-const TEMPAT=[[5,25,-12],[86,19,10],[20,17,-9],[84,58,12],[74,70,-10],[4,64,-6],[52,15,7],[30,68,8],[68,14,-7],[90,76,-12]],
- TEMPAT_HP=[[4,12,-12],[70,11,10],[37,9,-6],[66,52,12],[36,58,-10],[2,53,-6],[71,42,9],[6,36,8],[30,66,-8],[70,68,6]];
+const TEMPAT=[[7,22,-12],[90,21,10],[23,17,-9],[87,57,12],[76,15,-8],[13,60,-6],[50,12,7],[29,71,8],[66,70,-7],[93,72,-12]],
+ TEMPAT_HP=[[5,13,-12],[79,12,10],[42,9,-6],[80,47,12],[8,46,-10],[24,55,-6],[64,56,9],[6,64,8],[44,65,-8],[82,66,6]];
 function kontak(d){const f=d.footer||{},p=d.profil,hrf=[...String(f.kata||'Makasih').replace(/\s+/g,'')].slice(0,12);
+  const kt=hrf.map(h=>h.toLowerCase()).filter(h=>HURUF[h]),lebar=kt.reduce((n,h)=>n+HURUF[h]+.05,0)||1;
   return `<footer id="kontak"><div class="tanah" aria-hidden="true"></div>
-  <div class="benda" id="benda" aria-hidden="true"><img class="brg t1" src="img/tabung1.webp" alt="" loading="lazy" draggable="false"><img class="brg t2" src="img/tabung2.webp" alt="" loading="lazy" draggable="false"><img class="brg ep" src="img/earphone.webp" alt="" loading="lazy" draggable="false"><img class="brg rd" src="img/radio.webp" alt="" loading="lazy" draggable="false"><img class="brg ks" src="img/kaset.webp" alt="" loading="lazy" draggable="false"></div>
-  <h2 class="kolase" aria-label="${esc(f.kata||'Makasih')}" style="--n:${hrf.length}"><span class="alas" aria-hidden="true"></span>${hrf.map((h,i)=>`<b class="h${i%7}" data-h="${esc(h)}" aria-hidden="true" style="--i:${i}">${esc(h)}</b>`).join('')}</h2>
-  <p class="ajak"><span>${esc(f.kalimat)} <em>${esc(f.aksen)}</em></span> <span>${esc(f.akhir)}</span></p>
+  <div class="benda" id="benda" aria-hidden="true">${['tabung1 t1','tabung2 t2','earphone ep','radio rd','kaset ks'].map(b=>b.split(' ')).map(([n,c])=>`<img class="brg ${c}" src="img/${n}.webp" alt="" loading="lazy" decoding="async" draggable="false">`).join('')}</div>
+  <h2 class="balon" id="balon" aria-label="${esc(f.kata||'Makasih')}" style="--t:${lebar.toFixed(2)}">${kt.map(h=>`<span class="hb" aria-hidden="true" style="--a:${HURUF[h]}"><i style="background-image:url(img/huruf/${h.charCodeAt(0)}.webp)"></i></span>`).join('')}</h2>
+  <p class="ajak">${esc(f.kalimat)} <em>${esc(f.aksen)}</em> ${esc(f.akhir)}</p>
   <div class="stiker" id="stiker">${(d.stiker||[]).filter(gambar).slice(0,10).map((s,i)=>`<div class="stk" role="img" aria-label="Stiker, tarik untuk mengelupas" style="--x:${TEMPAT[i][0]}%;--y:${TEMPAT[i][1]}%;--r:${TEMPAT[i][2]}deg;--mx:${TEMPAT_HP[i][0]}%;--my:${TEMPAT_HP[i][1]}%"><img src="${gambar(s)}" alt="" draggable="false"></div>`).join('')}</div>
   <div class="bawah"><div class="kaca">
     <div class="surel"><span>Kirim pesan</span><a href="mailto:${esc(p.email)}" id="mail">${esc(p.email)}</a><button type="button" id="copy" aria-label="Salin email">${ikon('salin')}<span>Salin</span></button></div>
@@ -89,7 +90,30 @@ function kontak(d){const f=d.footer||{},p=d.profil,hrf=[...String(f.kata||'Makas
   <div class="kaki"><span>${esc(f.catatan)}</span><button type="button" id="rapi">${ikon('rapi')}Susun ulang stiker</button><a href="#beranda">Kembali ke atas${ikon('atas')}</a></div></div>
 </footer>`}
 
-export function render(d,{base=''}={}){
+// Layar pembuka. Gayanya ditulis di sini supaya langsung tampil sebelum berkas lain selesai dimuat.
+const MUAT_CSS=`<style>
+html.memuat{overflow:hidden}
+#muat{position:fixed;inset:0;z-index:999;display:grid;place-items:center;color:#17101d;background-color:#ffd3e4;background-image:linear-gradient(#ff8fbd66 50%,#0000 0),linear-gradient(90deg,#ff8fbd66 50%,#0000 0);background-size:92px 92px;animation:jaga 0s 12s forwards}
+@keyframes jaga{to{visibility:hidden}}
+#muat .kt{display:grid;justify-items:center;gap:0;width:min(320px,82vw);padding:0 26px 28px;border-radius:38px;background:#fff8fb;box-shadow:0 26px 60px -18px #7a1a4a70,inset 0 -7px 0 #ffd3e4}
+#muat .bg0{width:138px;height:138px;margin-top:-62px;animation:goyang 1.5s ease-in-out infinite alternate}#muat .bg0 img{width:100%;height:100%;object-fit:contain;display:block}
+@keyframes goyang{from{transform:rotate(-11deg) translateY(4px)}to{transform:rotate(11deg) translateY(-5px)}}
+#muat b{font:800 27px/1.1 Funnel,Arial,sans-serif;letter-spacing:-.045em;margin-top:8px}
+#muat .rel{width:100%;height:16px;margin-top:20px;border-radius:99px;background:#fbdce8;overflow:hidden}#muat .rel i{display:block;height:100%;border-radius:99px;background:linear-gradient(#ff7fb2,#ff2f86);width:100%;transform:translateX(-100%);transition:transform .35s ease-out}
+#muat .rump{position:absolute;left:50%;top:calc(100% - 9vw);width:max(1000px,121vw);translate:-50% 0;max-width:none}
+#muat.pergi{transform:translateY(calc(-100% - 34vw));transition:transform 1s cubic-bezier(.7,0,.2,1)}
+@media(prefers-reduced-motion:reduce){#muat .bg0{animation:none}#muat.pergi{transform:none;opacity:0;transition:opacity .3s!important}}
+</style><noscript><style>#muat{display:none}html.memuat{overflow:auto}</style></noscript><script>document.documentElement.classList.add('memuat')</script>`;
+const MUAT=`<div id="muat" role="status" aria-label="Memuat halaman"><div class="kt"><span class="bg0"><img src="img/stiker/bunga.webp" alt=""></span><b>Menyiapkan piknik</b><span class="rel"><i></i></span></div><img class="rump" src="img/semak-s.webp" alt=""></div>
+<script>{const el=document.getElementById('muat'),bar=el.querySelector('.rel i'),ada=[0,0,0,0],bobot=[.15,.35,.15,.35],mulai=performance.now();let buka=false;
+const gambar=()=>{const p=ada.reduce((n,v,i)=>n+v*bobot[i],0);bar.style.transform='translateX('+(p*100-100)+'%)';if(p>.999)selesai()};
+const selesai=()=>{if(buka)return;buka=true;bar.style.transform='none';setTimeout(()=>{el.classList.add('pergi');document.documentElement.classList.remove('memuat');setTimeout(()=>el.remove(),1100)},Math.max(260,900-(performance.now()-mulai)))};
+window.muat={siap(i,v=1){ada[i]=Math.max(ada[i],v);gambar()},get buka(){return buka}};
+setTimeout(selesai,9000);
+document.fonts?document.fonts.load('800 20px Funnel').finally(()=>muat.siap(0)):muat.siap(0);
+addEventListener('DOMContentLoaded',()=>{const g=[...document.querySelectorAll('.stage .bg,.stage .semak,.cam img')];let n=0;const t=()=>muat.siap(1,++n/g.length);g.forEach(i=>i.decode().then(t,t));if(!g.length)muat.siap(1)})}</script>`;
+
+export function render(d,{base='',pratinjau=false}={}){
   const data=JSON.stringify({kamera:(d.kamera||[]).filter(k=>gambar(k.src)).map(k=>({src:String(k.src),depan:String(k.depan||''),belakang:String(k.belakang||'')}))}).replace(/</g,'\\u003c');
   return `<!DOCTYPE html>
 <html lang="id"><head><meta charset="utf-8">
@@ -99,8 +123,9 @@ ${base?`<base href="${esc(base)}">`:''}
 <meta name="description" content="${esc(d.seo?.deskripsi)}">
 <meta property="og:title" content="${esc(d.seo?.judul)}"><meta property="og:description" content="${esc(d.seo?.deskripsi)}"><meta property="og:image" content="img/poster-wide.jpg"><meta name="theme-color" content="#4f94f2">
 <link rel="icon" href="img/stiker/bunga.webp">
-<link rel="preload" href="fonts/funnel-800.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="css/situs.css">
+<link rel="preload" href="fonts/funnel-800.woff2" as="font" type="font/woff2" crossorigin>${pratinjau?'':MUAT_CSS}<link rel="stylesheet" href="css/situs.css">
 </head><body>
+${pratinjau?'':MUAT}
 ${kepala(d)}
 <main>
 ${pembuka(d)}
@@ -112,8 +137,7 @@ ${kontak(d)}
 ${rinci(d)}
 <script type="application/json" id="data">${data}</script>
 <script type="importmap">{"imports":{"three":"./vendor/three.module.min.js"}}</script>
-<script src="vendor/lenis.min.js"></script>
 <script src="js/situs.js"></script>
 <script src="js/kamera.js"></script>
-<script type="module" src="js/padang.js"></script>
+${pratinjau?'':'<script type="module" src="js/padang.js" onerror="window.muat&&muat.siap(3)"></script>'}
 </body></html>`}

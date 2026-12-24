@@ -50,6 +50,6 @@ Situs terbuka di `http://localhost:3000` dan admin di `http://localhost:3000/adm
 
 ## Lisensi pihak ketiga
 
-- Three.js 0.160 dan Lenis 1.1: MIT
+- Three.js 0.160: MIT
 - Ikon Lucide: ISC
-- Font Funnel Display, Host Grotesk, Instrument Serif, Gaegu, Chango, Shrikhand, Modak, Pixelify Sans, Climate Crisis, Boldonse, Bagel Fat One: SIL Open Font License
+- Font Funnel Display, Host Grotesk, Instrument Serif, Gaegu, dan Bagel Fat One (bentuk huruf balon): SIL Open Font License

@@ -84,13 +84,13 @@ function lights(s){
 /* ---------- Adegan utama ---------- */
 const hero=document.querySelector('.hero'),canvas=document.getElementById('scene');
 const gl=new T.WebGLRenderer({canvas,antialias:true,powerPreference:'high-performance'});
-let dpr=min(devicePixelRatio||1,phone?1.5:1.5);
+let dpr=min(devicePixelRatio||1,phone?1.25:1.35);
 const weak=phone||(navigator.hardwareConcurrency||8)<=4||(navigator.deviceMemory||8)<=4;
 const scene=new T.Scene(),cam=new T.PerspectiveCamera(35,1,.5,120),env=skyEnv(gl);lights(scene);
 const NOISE=`float h21(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}
 float vn(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h21(i),h21(i+vec2(1,0)),f.x),mix(h21(i+vec2(0,1)),h21(i+1.),f.x),f.y);}`;
 const col=h=>new T.Color(h);
-const U={uT:{value:0},uW:{value:still?.25:1},uF:{value:null},uR:{value:new T.Vector4()},uFog:{value:col('#c4e6b4')},uCam:{value:cam.position}};
+const U={uT:{value:0},uW:{value:still?.25:1},uF:{value:null},uL:{value:1},uR:{value:new T.Vector4()},uFog:{value:col('#c4e6b4')},uCam:{value:cam.position}};
 
 /* langit; bentuk awan digambar sekali ke tekstur, lalu hanya digeser */
 const quad='varying vec2 v;void main(){v=position.xy;gl_Position=vec4(position.xy,1.,1.);}';
@@ -136,7 +136,7 @@ function ground(x,z){
   h-=ss(-6,-20,z)*2.6; h+=ss(3,12,z)*-.5;
   return h}
 let grass,soil;const flowers=[];
-const GN=phone?28000:weak?42000:60000;
+const GN=phone?20000:weak?30000:46000;
 const jh=(x,y)=>{const v=sin(x*127.1+y*311.7)*43758.5453;return v-Math.floor(v)},jn=(x,y)=>{const i=Math.floor(x),j=Math.floor(y),u=ss(0,1,x-i),v=ss(0,1,y-j);return mix(mix(jh(i,j),jh(i+1,j),u),mix(jh(i,j+1),jh(i+1,j+1),u),v)},patch=(x,z)=>ss(.3,.75,jn(x*.33+40,z*.33+40)*.75+jn(x*1.4+90,z*1.4+90)*.3);
 const SUN=new T.Vector3(-.66,.42,-.60).normalize();
 /* seberapa banyak matahari sampai ke titik ini: arah lereng, bayangan bukit, bayangan bentuk huruf */
@@ -162,7 +162,7 @@ function buildField(){
   g.setAttribute('a',new T.InstancedBufferAttribute(A,4));g.setAttribute('b',new T.InstancedBufferAttribute(B,4));g.setAttribute('c',new T.InstancedBufferAttribute(C,4));g.instanceCount=GN*density|0;
   U.uR.value.set(-view.W*1.5,-7,1/(view.W*3),1/(D+4));
   grass=new T.Mesh(g,new T.ShaderMaterial({side:T.DoubleSide,uniforms:U,
-  vertexShader:`attribute vec4 a,b,c;uniform float uT,uW;uniform highp sampler2D uF;uniform vec4 uR;uniform vec3 uFog,uCam,uSun;varying vec3 v;
+  vertexShader:`attribute vec4 a,b,c;uniform float uT,uW;uniform highp sampler2D uF;uniform vec4 uR;uniform vec3 uFog,uCam,uSun;uniform float uL;varying vec3 v;
   void main(){float t=position.y;vec3 o=a.xyz;
     /* angin: gelombang besar yang merambat, ditambah ayunan kecil tiap helai */
     vec2 wd=vec2(.944,.330);float ph=dot(o.xz,wd),pc=o.z*.9-o.x*.32;
@@ -177,7 +177,7 @@ function buildField(){
     float s1=sin(th*t),c1=cos(th*t);vec3 q=o;
     q.xz+=dir*b.x*(1.-c1)/th;q.y+=b.x*s1/th;
     vec3 T=vec3(dir.x*s1,c1,dir.y*s1);
-    q+=vec3(cos(a.w),0.,sin(a.w))*position.x*b.w*(1.-t*t*.85);
+    q+=vec3(cos(a.w),0.,sin(a.w))*position.x*b.w*uL*(1.-t*t*.85);
     /* cahaya */
     vec3 V=normalize(uCam-q),H=normalize(V+uSun);
     float cl=.30+.70*smoothstep(-.35,.45,sin(o.x*.34-uT*.16+sin(o.z*.3)*1.2)+.55*sin(o.z*.42+uT*.09+o.x*.13)); /* bayangan awan */
@@ -197,7 +197,7 @@ function buildField(){
   const sg=new T.PlaneGeometry(1,1,80,80),q=sg.attributes.position,wd=(D+22)*tan*2,pa=new Float32Array(q.count*2);
   for(let i=0;i<q.count;i++){const x=q.getX(i)*wd,z=D-1-(q.getY(i)+.5)*(D+24),y=ground(x,z);q.setXYZ(i,x,y-.03,z);pa[i*2]=patch(x,z);pa[i*2+1]=sunlit(x,y,z)}
   sg.setAttribute('n',new T.Float32BufferAttribute(pa,2));
-  soil=new T.Mesh(sg,new T.ShaderMaterial({side:T.DoubleSide,vertexShader:'attribute vec2 n;varying vec2 k;void main(){k=n;gl_Position=projectionMatrix*viewMatrix*vec4(position,1.);}',fragmentShader:'varying vec2 k;void main(){gl_FragColor=vec4(mix(vec3(.010,.045,.012),vec3(.05,.135,.012),k.y*.75+k.x*.25),1.);\n#include <colorspace_fragment>\n}'}));
+  soil=new T.Mesh(sg,new T.ShaderMaterial({side:T.DoubleSide,vertexShader:'attribute vec2 n;varying vec2 k;void main(){k=n;gl_Position=projectionMatrix*viewMatrix*vec4(position,1.);}',fragmentShader:'varying vec2 k;void main(){gl_FragColor=vec4(mix(vec3(.012,.060,.012),vec3(.075,.205,.014),k.y*.75+k.x*.25),1.);\n#include <colorspace_fragment>\n}'}));
   soil.frustumCulled=false;scene.add(soil)}
 let density=1;
 
@@ -298,14 +298,22 @@ function step(dt,t){
 
 let seen=true;const io=new IntersectionObserver(es=>es.forEach(e=>{seen=e.isIntersecting}));
 io.observe(hero);
-layout();const ro=new ResizeObserver(()=>layout());ro.observe(hero);
-let prev=performance.now(),clock=0,slow=0,n=0,odd=0;
+layout();const ro=new ResizeObserver(()=>{layout();gl.render(scene,cam)});ro.observe(hero);window.muat?.siap(2);
+/* Uji kecepatan dijalankan di balik layar pembuka, jadi kualitas sudah pas saat halaman terbuka */
+const lukis=()=>gl.render(scene,cam),tunggu=()=>{const g=gl.getContext(),p=new Uint8Array(4);g.readPixels(0,0,1,1,g.RGBA,g.UNSIGNED_BYTE,p)};
+const tipis=k=>{density*=k;grass.geometry.instanceCount=GN*density|0;U.uL.value=1+(1/density-1)*.62};
+const turun=()=>{if(dpr>1){dpr=max(1,dpr*.85);layout()}else if(density>.6)tipis(.76);else if(dpr>.75){dpr*=.86;layout()}else if(density>.45)tipis(.8);else return false;return true};
+let prev=0,clock=0,lambat=0,n=0,gulirAkhir=0,lewati=0,tampak=true;
+addEventListener('scroll',()=>{gulirAkhir=performance.now();tampak=scrollY<hero.clientHeight*.72},{passive:true});
 function frame(now){
   requestAnimationFrame(frame);
-  if(now-prev<10)return; // hemat daya di layar 120 Hz ke atas
-  const raw=(now-prev)/1000,dt=min(.04,raw);prev=now;clock+=dt;
-  if(seen){step(dt,clock);gl.render(scene,cam);document.body.classList.add('on');
-    if(raw<.5&&clock>.4){slow+=raw;if(++n===24){const f=slow/n;slow=n=0; // turunkan detail bila perangkat terasa berat
-      if(f>.024){if(dpr>1.05){dpr=max(1,dpr*.8);layout()}else if(density>.4){density*=.7;grass.geometry.instanceCount=GN*density|0}else if(dpr>.65){dpr*=.8;layout()}}}}}
-}
-requestAnimationFrame(frame);
+  if(!seen||!tampak||now-prev<10)return;
+  // Saat halaman digulir, adegan digambar lebih jarang supaya guliran tetap ringan
+  if(now-gulirAkhir<160&&++lewati%3)return;
+  const raw=(now-prev)/1000;prev=now;const dt=min(.04,raw);clock+=dt;step(dt,clock);lukis();
+  if(now-gulirAkhir>400&&raw<.4&&clock>2){lambat+=raw;if(++n===40){const f=lambat/n;lambat=n=0;if(f>.027&&turun())lukis()}}}
+async function mulai(){
+  for(let i=0;i<4;i++){step(.02,i*.02);lukis();tunggu();window.muat?.siap(3,.2+i*.12);await new Promise(r=>setTimeout(r))}
+  for(let u=0;u<4;u++){const a=performance.now();for(let i=0;i<3;i++){step(.016,.1);lukis();tunggu()}if((performance.now()-a)/3<15||!turun())break;await new Promise(r=>setTimeout(r))}
+  document.body.classList.add('on');lukis();window.muat?.siap(3);requestAnimationFrame(frame)}
+mulai();
