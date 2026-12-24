@@ -43,26 +43,11 @@
   ],
   "keahlian": [
     {
-      "nama": "Desain",
-      "isi": [
-        "Figma",
-        "Canva",
-        "Illustrator"
-      ]
-    },
-    {
       "nama": "Web",
       "isi": [
         "HTML",
         "CSS",
         "Framer"
-      ]
-    },
-    {
-      "nama": "Konten",
-      "isi": [
-        "Copywriting",
-        "Foto produk"
       ]
     },
     {
