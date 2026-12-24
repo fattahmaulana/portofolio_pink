@@ -1,0 +1,51 @@
+{
+  "seo": { "judul": "Portofolio Nama Kamu", "deskripsi": "Portofolio web design, social media, dan akuntansi. Lihat project, pendidikan, dan kontak." },
+  "profil": {
+    "nama": "Nama Kamu", "peran": "Desainer web dan konten", "foto": "img/foto-bunga.webp",
+    "bio": "Saya merancang web dan konten yang rapi. Saya juga terbiasa mengurus catatan keuangan.",
+    "lokasi": "Indonesia", "status": "Terbuka untuk project baru", "email": "halo@contoh.com"
+  },
+  "pendidikan": [
+    { "tempat": "Universitas Contoh", "bidang": "Desain Komunikasi Visual", "tahun": "2024 - sekarang" },
+    { "tempat": "SMK Negeri Contoh", "bidang": "Akuntansi", "tahun": "2021 - 2024" }
+  ],
+  "pengalaman": [
+    { "tempat": "Studio Contoh", "bidang": "Magang desain web", "tahun": "2025" },
+    { "tempat": "Toko Contoh", "bidang": "Admin media sosial", "tahun": "2024" }
+  ],
+  "keahlian": [
+    { "nama": "Desain", "isi": ["Figma", "Canva", "Illustrator"] },
+    { "nama": "Web", "isi": ["HTML", "CSS", "Framer"] },
+    { "nama": "Konten", "isi": ["Copywriting", "Foto produk"] },
+    { "nama": "Akuntansi", "isi": ["Excel", "Pembukuan", "Laporan kas"] }
+  ],
+  "sosial": [
+    { "jenis": "linkedin", "label": "LinkedIn", "url": "https://www.linkedin.com/" },
+    { "jenis": "instagram", "label": "Instagram", "url": "https://www.instagram.com/" },
+    { "jenis": "email", "label": "Email", "url": "mailto:halo@contoh.com" },
+    { "jenis": "behance", "label": "Behance", "url": "https://www.behance.net/" }
+  ],
+  "pita": ["Web design", "Social media", "Akuntansi"],
+  "kategori": [
+    { "id": "web-design", "nama": "Web design" },
+    { "id": "social-media", "nama": "Social media" },
+    { "id": "akuntansi", "nama": "Akuntansi" }
+  ],
+  "projectJudul": "Project pilihan",
+  "projectTeks": "Pilih satu untuk melihat prosesnya, gambar hasilnya, dan tautannya.",
+  "project": [
+    { "id": "portofolio-pink", "judul": "Portofolio pink", "kategori": "web-design", "tahun": "2026", "peran": "Desain dan pengembangan", "ringkas": "Situs portofolio 3D dengan padang rumput yang bisa disentuh.", "isi": "Project contoh. Tulis tujuan project di sini.\n\nLalu ceritakan apa yang kamu kerjakan dan hasilnya.", "sampul": "img/contoh/web-1.webp", "galeri": [{ "src": "img/contoh/web-1b.webp", "alt": "Halaman pembuka situs" }, { "src": "img/contoh/web-1c.webp", "alt": "Bagian tentang saya" }], "alat": ["Figma", "Three.js", "Blender"], "tautan": [{ "label": "Buka situs", "url": "https://contoh.com" }], "tampil": true },
+    { "id": "feed-piknik", "judul": "Feed piknik", "kategori": "social-media", "tahun": "2026", "peran": "Desain konten", "ringkas": "Sembilan postingan dengan tema piknik.", "isi": "Project contoh. Ceritakan ide konten dan jadwal unggahnya.", "sampul": "img/contoh/sosmed-1.webp", "galeri": [{ "src": "img/contoh/sosmed-1b.webp", "alt": "Susunan feed" }], "alat": ["Canva", "Lightroom"], "tautan": [{ "label": "Lihat Instagram", "url": "https://www.instagram.com/" }], "tampil": true },
+    { "id": "laporan-kas", "judul": "Laporan kas toko", "kategori": "akuntansi", "tahun": "2025", "peran": "Pembukuan", "ringkas": "Laporan bulanan yang bisa dibaca pemilik toko tanpa istilah rumit.", "isi": "Project contoh. Samarkan angka klien sebelum kamu mengunggah laporan asli.", "sampul": "img/contoh/akun-1.webp", "galeri": [{ "src": "img/contoh/akun-1b.webp", "alt": "Ringkasan laporan kas" }], "alat": ["Excel"], "tautan": [], "tampil": true },
+    { "id": "toko-bunga", "judul": "Toko bunga", "kategori": "web-design", "tahun": "2025", "peran": "Desain landing page", "ringkas": "Landing page untuk pesanan buket.", "isi": "Project contoh. Jelaskan masalah pengunjung dan solusi desainmu.", "sampul": "img/contoh/web-2.webp", "galeri": [], "alat": ["Figma"], "tautan": [{ "label": "Buka prototipe", "url": "https://www.figma.com/" }], "tampil": true },
+    { "id": "promo-cupcake", "judul": "Promo cupcake", "kategori": "social-media", "tahun": "2025", "peran": "Poster dan caption", "ringkas": "Poster promo untuk satu akhir pekan.", "isi": "Project contoh. Tulis target promo dan hasilnya.", "sampul": "img/contoh/sosmed-2.webp", "galeri": [], "alat": ["Illustrator"], "tautan": [], "tampil": true }
+  ],
+  "kamera": [
+    { "src": "img/foto-stroberi.webp", "depan": "stroberi piknik", "belakang": "Foto contoh. Tulis cerita fotomu di sini." },
+    { "src": "img/foto-cupcake.webp", "depan": "cupcake ceri", "belakang": "Foto contoh. Kapan foto ini diambil?" },
+    { "src": "img/foto-bunga.webp", "depan": "daisy sore", "belakang": "Foto contoh. Siapa yang ada di sana?" },
+    { "src": "img/foto-kamera.webp", "depan": "kamera piko", "belakang": "Foto contoh. Ceritakan benda kesukaanmu." }
+  ],
+  "footer": { "kata": "Makasih", "kalimat": "Yuk, bikin sesuatu", "aksen": "yang manis", "akhir": "bareng", "catatan": "Portofolio 2026" },
+  "stiker": ["img/stiker/stroberi.webp", "img/stiker/cupcake.webp", "img/stiker/kue.webp", "img/stiker/bunga.webp", "img/stiker/kacamata.webp", "img/stiker/kamera.webp", "img/stiker/daisy.webp"]
+}
