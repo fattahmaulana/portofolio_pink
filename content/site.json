@@ -7,7 +7,7 @@
     "nama": "Geva Arilla Putriana",
     "peran": "Orang Sukses",
     "foto": "uploads/3a721c4e-d86c-4fa4-b74a-56143be277a3-5f42c487a7.png",
-    "bio": "Saya merancang web dan konten yang rapi. Saya juga terbiasa mengurus catatan keuangan.",
+    "bio": "Saya Geva Arilla Putriana merupakan fresh graduate program studi D4 Komputerisasi Akuntansi jurusan \nAkuntansi di Politeknik Negeri Semarang.",
     "lokasi": "Indonesia",
     "status": "Terbuka untuk project baru",
     "email": "gevaarilla@gmail.com"
@@ -26,14 +26,19 @@
   ],
   "pengalaman": [
     {
-      "tempat": "",
-      "bidang": "Magang desain web",
+      "tempat": "PLN ULP SEMARANG BARAT",
+      "bidang": "Administrasi Arsip & Piutang",
       "tahun": "2025"
     },
     {
-      "tempat": "Toko Contoh",
-      "bidang": "Admin media sosial",
-      "tahun": "2024"
+      "tempat": "KAMADIKSI POLINES",
+      "bidang": "WAKIL KETUA DIVISI PSDM",
+      "tahun": "2023-2024"
+    },
+    {
+      "tempat": "IKATAN MAHASISWA KENDAL POLINES",
+      "bidang": "BENDAHARA",
+      "tahun": "2023-2024"
     }
   ],
   "keahlian": [
