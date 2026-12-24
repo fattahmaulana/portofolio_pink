@@ -1,9 +1,10 @@
 import {createHash} from 'node:crypto';
 import {jalankan,kirim,badan,wajibMasuk,asalSama,Galat} from '../lib/dasar.js';
-import {baca,simpan} from '../lib/gudang.js';
+import {baca,simpan,periksa} from '../lib/gudang.js';
 import {rapikan} from '../src/skema.mjs';
 export default jalankan(async(req,res)=>{
   wajibMasuk(req);
+  if(req.method==='GET'&&/[?&]periksa=1/.test(req.url))return kirim(res,200,await periksa());
   if(req.method==='GET')return kirim(res,200,await baca());
   if(req.method!=='PUT')throw new Galat(405,'Metode tidak didukung.');
   asalSama(req);const b=await badan(req,900_000);

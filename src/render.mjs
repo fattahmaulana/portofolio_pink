@@ -74,14 +74,15 @@ function rinci(d){const kat=Object.fromEntries((d.kategori||[]).map(k=>[k.id,k.n
   <div class="gl">${g.map((x,k)=>`<figure><img src="${gambar(x.src)}" alt="${esc(x.alt)}"${k?' loading="lazy"':''}>${k&&x.alt?`<figcaption>${esc(x.alt)}</figcaption>`:''}</figure>`).join('')}</div>
   ${P.length>1?`<a class="lanjut" href="#p-${esc(n.id)}" data-id="${esc(n.id)}"><span>Project berikutnya</span><strong>${esc(n.judul)}</strong>${ikon('arrow')}</a>`:''}</article></template>`}).join('\n')}
 
-const TEMPAT=[[7,22,-12],[90,21,10],[23,17,-9],[87,57,12],[76,15,-8],[13,60,-6],[50,12,7],[29,71,8],[66,70,-7],[93,72,-12]],
+const TEMPAT=[[6,21,-12],[90,20,10],[23,16,-9],[92,43,12],[76,15,-8],[12,61,-6],[50,11,7],[27,73,8],[68,73,-7],[93,74,-12]],
  TEMPAT_HP=[[5,13,-12],[79,12,10],[42,9,-6],[80,47,12],[8,46,-10],[24,55,-6],[64,56,9],[6,64,8],[44,65,-8],[82,66,6]];
-function kontak(d){const f=d.footer||{},p=d.profil,hrf=[...String(f.kata||'Makasih').replace(/\s+/g,'')].slice(0,12);
-  const kt=hrf.map(h=>h.toLowerCase()).filter(h=>HURUF[h]),lebar=kt.reduce((n,h)=>n+HURUF[h]+.05,0)||1;
+function kontak(d){const f=d.footer||{},p=d.profil,judul=f.kata||'Terima kasih';
+  // Kata besar: tiap kata jadi satu kelompok supaya di ponsel turun ke baris baru dengan rapi
+  const kata=judul.toLowerCase().split(/\s+/).map(k=>[...k].filter(h=>HURUF[h])).filter(k=>k.length),lebar=k=>k.reduce((n,h)=>n+HURUF[h]+.05,0),total=kata.reduce((n,k)=>n+lebar(k),0)+Math.max(0,kata.length-1)*.62||1;
   return `<footer id="kontak"><div class="tanah" aria-hidden="true"></div>
   <div class="benda" id="benda" aria-hidden="true">${['tabung1 t1','tabung2 t2','earphone ep','radio rd','kaset ks'].map(b=>b.split(' ')).map(([n,c])=>`<img class="brg ${c}" src="img/${n}.webp" alt="" loading="lazy" decoding="async" draggable="false">`).join('')}</div>
-  <h2 class="balon" id="balon" aria-label="${esc(f.kata||'Makasih')}" style="--t:${lebar.toFixed(2)}">${kt.map(h=>`<span class="hb" aria-hidden="true" style="--a:${HURUF[h]}"><i style="background-image:url(img/huruf/${h.charCodeAt(0)}.webp)"></i></span>`).join('')}</h2>
-  <p class="ajak">${esc(f.kalimat)} <em>${esc(f.aksen)}</em> ${esc(f.akhir)}</p>
+  <h2 class="balon" id="balon" aria-label="${esc(judul)}" style="--t:${total.toFixed(2)};--tb:${Math.max(1,...kata.map(lebar)).toFixed(2)}">${kata.map(k=>`<span class="kata" aria-hidden="true">${k.map(h=>`<span class="hb" style="--a:${HURUF[h]}"><i style="background-image:url(img/huruf/${h.charCodeAt(0)}.webp)"></i></span>`).join('')}</span>`).join('')}</h2>
+  <p class="ajak" id="ajak">${[['k1',f.kalimat],['k2',f.aksen],['k3',f.akhir]].filter(x=>x[1]).map(([c,x])=>`<span class="kb ${c}"><span>${esc(x)}</span></span>`).join(' ')}</p>
   <div class="stiker" id="stiker">${(d.stiker||[]).filter(gambar).slice(0,10).map((s,i)=>`<div class="stk" role="img" aria-label="Stiker, tarik untuk mengelupas" style="--x:${TEMPAT[i][0]}%;--y:${TEMPAT[i][1]}%;--r:${TEMPAT[i][2]}deg;--mx:${TEMPAT_HP[i][0]}%;--my:${TEMPAT_HP[i][1]}%"><img src="${gambar(s)}" alt="" draggable="false"></div>`).join('')}</div>
   <div class="bawah"><div class="kaca">
     <div class="surel"><span>Kirim pesan</span><a href="mailto:${esc(p.email)}" id="mail">${esc(p.email)}</a><button type="button" id="copy" aria-label="Salin email">${ikon('salin')}<span>Salin</span></button></div>

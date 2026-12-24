@@ -20,6 +20,6 @@ export function rapikan(d={}){
       galeri:a(x.galeri,30).map(g=>({src:foto(g.src),alt:t(g.alt,160)})).filter(g=>g.src),alat:a(x.alat,20).map(v=>t(v,30)).filter(Boolean),
       tautan:a(x.tautan,8).map(l=>({label:t(l.label,40),url:link(l.url)})).filter(l=>l.url),tampil:x.tampil!==false})).filter(x=>x.judul),x=>slug(x.judul)),
     kamera:a(d.kamera,20).map(k=>({src:foto(k.src),depan:t(k.depan,28),belakang:t(k.belakang,110)})).filter(k=>k.src),
-    footer:{kata:t(d.footer?.kata,12).replace(/\s+/g,''),kalimat:t(d.footer?.kalimat,80),aksen:t(d.footer?.aksen,40),akhir:t(d.footer?.akhir,40),catatan:t(d.footer?.catatan,80)},
+    footer:{kata:t(d.footer?.kata,24).replace(/\s+/g,' '),kalimat:t(d.footer?.kalimat,80),aksen:t(d.footer?.aksen,40),akhir:t(d.footer?.akhir,40),catatan:t(d.footer?.catatan,80)},
     stiker:a(d.stiker,10).map(foto).filter(Boolean)};
 }

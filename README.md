@@ -19,6 +19,17 @@ Situs portofolio 3D dengan halaman admin. Tidak memakai database. Semua isi disi
 4. Jalankan **Redeploy** sekali supaya variabelnya terpakai.
 5. Buka `https://alamat-situsmu/admin`.
 
+## Kalau admin tidak bisa menyimpan
+
+Admin memeriksa token setiap kali dibuka dan menampilkan langkah perbaikannya. Penyebab paling sering: token bisa membaca repo, tetapi belum boleh menulis.
+
+1. Buka [daftar fine-grained token](https://github.com/settings/personal-access-tokens), klik tokenmu, lalu **Edit**.
+2. **Repository access**: pilih *Only select repositories*, lalu pilih repo ini.
+3. **Permissions > Repositories**: tambahkan **Contents**, ubah ke **Read and write**, lalu simpan.
+4. Kembali ke admin dan tekan **Cek lagi**. Token tetap sama, jadi Vercel tidak perlu diubah.
+
+Kalau kamu membuat token baru, ganti isi `GITHUB_TOKEN` di Vercel lalu jalankan **Redeploy**.
+
 ## Cara kerja admin
 
 Tombol **Simpan dan terbitkan** membuat satu commit di repo ini. Vercel melihat commit itu dan menerbitkan ulang situs, biasanya kurang dari dua menit. Riwayat perubahan tersimpan di GitHub, jadi isi lama bisa dikembalikan.
@@ -52,4 +63,4 @@ Situs terbuka di `http://localhost:3000` dan admin di `http://localhost:3000/adm
 
 - Three.js 0.160: MIT
 - Ikon Lucide: ISC
-- Font Funnel Display, Host Grotesk, Instrument Serif, Gaegu, dan Bagel Fat One (bentuk huruf balon): SIL Open Font License
+- Font Funnel Display, Host Grotesk, Instrument Serif, Gaegu, Pixelify Sans, dan Bagel Fat One (bentuk huruf balon): SIL Open Font License

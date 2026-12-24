@@ -78,7 +78,7 @@ document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');i
 if(!calm&&'IntersectionObserver'in window){
   const jauh=e=>e.getBoundingClientRect().top>innerHeight*.95;
   const J=$('.kpl .besar');if(J&&jauh(J)){const t=J.textContent;J.setAttribute('aria-label',t);J.innerHTML='';t.split(' ').forEach((w,i)=>{const s=document.createElement('span'),n=document.createElement('i');s.className='hr';s.setAttribute('aria-hidden','true');n.textContent=w;n.style.setProperty('--i',i);s.append(n);if(i)J.append(' ');J.append(s)});J.classList.add('tunggu-huruf')}
-  const E=[...$$('.kpl p,.saring,.kp,.ajak')].filter(jauh);E.forEach(e=>e.classList.add('tunggu'));
+  const E=[...$$('.kpl p,.saring,.kp')].filter(jauh);E.forEach(e=>e.classList.add('tunggu'));
   const io=new IntersectionObserver(v=>v.forEach(x=>{if(!x.isIntersecting)return;const e=x.target;io.unobserve(e);e.classList.contains('tunggu-huruf')?e.classList.remove('tunggu-huruf'):(e.classList.add('muncul'),requestAnimationFrame(()=>e.classList.remove('tunggu')),setTimeout(()=>e.classList.remove('muncul'),1100))}),{rootMargin:'0px 0px -8% 0px'});
   E.forEach(e=>io.observe(e));if(J)io.observe(J)}
 
@@ -87,19 +87,23 @@ if(!calm&&'IntersectionObserver'in window){
 
 /* ---------- Huruf balon ----------
    Tiap huruf punya lima arah hadap hasil render 3D. Huruf menoleh ke kursor dan melompat saat disentuh. */
-{const B=$('#balon');if(B){const H=$$('.hb',B).map((el,i)=>({el,i:$('i',el),y:0,v:0,h:0,hv:0,q:0,qv:0,f:2,n:i})),F=5,JAUH=34;let raf=0,l=0,tj=null,lihat=false;
+{const B=$('#balon');if(B){const H=$$('.hb',B).map((el,i)=>({el,i:$('i',el),y:0,v:0,h:0,hv:0,q:0,qv:0,f:2,n:i,m:1,mv:0,mt:1})),F=5,JAUH=34;let raf=0,l=0,tj=null,lihat=false;
   const jalan=t=>{const dt=min(.032,(t-l)/1000||.016);l=t;let hidup=false;
     for(const o of H){const tuju=tj&&lihat?max(-JAUH,min(JAUH,(tj.x-o.cx)*.16)):0;o.v+=((tuju-o.y)*95-o.v*9)*dt;o.y+=o.v*dt;
       if(o.h>0||o.hv){o.hv-=2600*dt;o.h+=o.hv*dt;if(o.h<=0){o.h=0;o.qv=-5.5;o.hv=o.hv<-420?-o.hv*.32:0;if(o.hv<120)o.hv=0}}
       o.qv+=(-o.q*210-o.qv*11)*dt;o.q+=o.qv*dt;const f=max(0,min(F-1,Math.round((o.y+32)/16)));if(f!==o.f){o.f=f;o.i.style.backgroundPosition=f/(F-1)*100+'% 0'}
-      o.el.style.transform=`translateY(${(-o.h).toFixed(1)}px) rotate(${(o.y*.09).toFixed(2)}deg) scale(${(1-o.q*.5).toFixed(3)},${(1+o.q).toFixed(3)})`;
+      o.mv+=((o.mt-o.m)*230-o.mv*15)*dt;o.m=max(0,o.m+o.mv*dt);if(abs(o.mt-o.m)>.002||abs(o.mv)>.02)hidup=true;
+      o.el.style.transform=`translateY(${(-o.h).toFixed(1)}px) rotate(${(o.y*.09+(1-o.m)*-26).toFixed(2)}deg) scale(${(o.m*(1-o.q*.5)).toFixed(3)},${(o.m*(1+o.q)).toFixed(3)})`;
       if(o.h||o.hv||abs(o.v)>.3||abs(tuju-o.y)>.3||abs(o.q)>.003||abs(o.qv)>.05)hidup=true}
     raf=hidup?requestAnimationFrame(jalan):0};
   const go=()=>{if(!raf){l=performance.now();raf=requestAnimationFrame(jalan)}},ukur=()=>H.forEach(o=>{const b=o.el.getBoundingClientRect();o.cx=b.left+b.width/2});
   const lompat=(o,k=1)=>{if(o.h>2)return;o.hv=o.el.offsetHeight*4.6*k;o.v+=(Math.random()<.5?-1:1)*430*k;go()};
   if(!calm){H.forEach(o=>o.el.addEventListener('pointerdown',()=>{lompat(o);H.forEach(z=>{const d=abs(z.n-o.n);if(d&&d<3)setTimeout(()=>lompat(z,.42/d),70*d)})}));
     const kk=$('#kontak');kk.addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;tj={x:e.clientX};lihat=true;go()},{passive:true});kk.addEventListener('pointerleave',()=>{lihat=false;go()});
-    addEventListener('resize',ukur);let sapa=false;new IntersectionObserver(v=>{if(v[0].isIntersecting){ukur();if(!sapa){sapa=true;H.forEach((o,i)=>setTimeout(()=>lompat(o,.62),i*85))}}},{threshold:.6}).observe(B)}}}
+    addEventListener('resize',ukur);// Setiap kali bagian ini terlihat lagi, huruf mengembang satu per satu lalu kotak ajakan menyusul
+    const aj=$('#ajak');let tampil=false,jam=[];const sembunyi=()=>{jam.forEach(clearTimeout);jam=[];tampil=false;H.forEach(o=>{o.mt=o.m=0;o.mv=0;o.h=o.hv=0;o.el.style.transform='scale(0)'});aj.classList.remove('main');aj.classList.add('siap')};
+    const mulai=()=>{if(tampil)return;tampil=true;ukur();H.forEach((o,i)=>jam.push(setTimeout(()=>{o.mt=1;o.v+=(i%2?1:-1)*160;go()},i*65)));jam.push(setTimeout(()=>aj.classList.add('main'),H.length*65+120))};
+    sembunyi();new IntersectionObserver(v=>{const x=v[v.length-1];if(x.intersectionRatio>.35)mulai();else if(!x.isIntersecting&&tampil)sembunyi()},{threshold:[0,.4]}).observe(B)}}}
 
 /* ---------- Salin email ---------- */
 $('#copy')?.addEventListener('click',e=>{const b=e.currentTarget,s=$('span',b),t=x=>{s.textContent=x;setTimeout(()=>s.textContent='Salin',1800)};navigator.clipboard?navigator.clipboard.writeText($('#mail').textContent).then(()=>t('Tersalin'),()=>t('Gagal')):t('Gagal')});

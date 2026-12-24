@@ -46,6 +46,6 @@
     { "src": "img/foto-bunga.webp", "depan": "daisy sore", "belakang": "Foto contoh. Siapa yang ada di sana?" },
     { "src": "img/foto-kamera.webp", "depan": "kamera piko", "belakang": "Foto contoh. Ceritakan benda kesukaanmu." }
   ],
-  "footer": { "kata": "Makasih", "kalimat": "Yuk, bikin sesuatu", "aksen": "yang manis", "akhir": "bareng", "catatan": "Portofolio 2026" },
+  "footer": { "kata": "Terima kasih", "kalimat": "Yuk, bikin sesuatu", "aksen": "yang manis", "akhir": "bareng", "catatan": "Portofolio 2026" },
   "stiker": ["img/stiker/stroberi.webp", "img/stiker/cupcake.webp", "img/stiker/kue.webp", "img/stiker/bunga.webp", "img/stiker/kacamata.webp", "img/stiker/kamera.webp", "img/stiker/daisy.webp"]
 }
