@@ -35,8 +35,10 @@ document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');i
 
 /* ---------- Detail project ---------- */
 {const D=$('#rinci'),I=$('#gulir');let asal=null,dariKlik=false;
-  const isi=id=>{const t=document.getElementById('p-'+id);if(!t)return false;I.replaceChildren(t.content.cloneNode(true));I.scrollTop=0;return true};
-  const buka=(id,el)=>{if(!isi(id))return;if(el)asal=el;D.classList.remove('pergi');if(!D.open)D.showModal();document.documentElement.classList.add('kunci');I.focus({preventScroll:true})};
+  // Info dan gambar hanya ikut menempel kalau seluruh tingginya muat di layar
+  const lekat=()=>requestAnimationFrame(()=>{$$('.info-in,.gl',I).forEach(n=>n.classList.toggle('lekat',n.offsetHeight<I.clientHeight-90))});addEventListener('resize',lekat);
+  const isi=id=>{const t=document.getElementById('p-'+id);if(!t)return false;I.replaceChildren(t.content.cloneNode(true));I.scrollTop=0;lekat();return true};
+  const buka=(id,el)=>{if(!isi(id))return;if(el)asal=el;D.classList.remove('pergi');if(!D.open)D.showModal();lekat();document.documentElement.classList.add('kunci');I.focus({preventScroll:true})};
   const selesai=()=>{D.classList.remove('pergi');D.close();document.documentElement.classList.remove('kunci');I.replaceChildren();asal?.focus?.({preventScroll:true})};
   const tutup=()=>{if(!D.open||D.classList.contains('pergi'))return;if(calm)return selesai();D.classList.add('pergi');setTimeout(selesai,270)};
   const baca=()=>{const m=/^#p-([\w-]+)$/.exec(location.hash);if(m)buka(m[1]);else if(D.open)tutup()};

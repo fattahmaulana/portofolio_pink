@@ -8,7 +8,8 @@ export const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;'
 export const url=v=>{v=String(v??'').trim();if(/^(https?:\/\/|mailto:|tel:)/i.test(v))return esc(v);if(/^[\w-]+(\.[\w-]+)+([/?#]|$)/.test(v))return esc('https://'+v);return '#'};
 export const gambar=v=>{v=String(v??'').trim();return /^(blob:|data:image\/|https:\/\/)/i.test(v)||/^(img|uploads)\/[\w./-]+$/.test(v)&&!v.includes('..')?esc(v):''};
 const luar=v=>/^(https?:)/i.test(url(v))?' target="_blank" rel="noopener"':'';
-const paragraf=t=>String(t??'').split(/\n\s*\n/).filter(x=>x.trim()).map(p=>`<p>${esc(p.trim()).replace(/\n/g,'<br>')}</p>`).join('');
+// Baris yang terpotong karena salin-tempel disambung lagi. Baris kosong tetap memisahkan paragraf.
+const paragraf=t=>String(t??'').split(/\n\s*\n/).filter(x=>x.trim()).map(p=>`<p>${esc(p.trim().replace(/[ \t]*\n[ \t]*(?![-*\u2022]|\d+[.)])/g,' ')).replace(/\n/g,'<br>')}</p>`).join('');
 
 const sosial=(d,c='')=>d.sosial?.length?`<ul class="sosial ${c}">${d.sosial.map(s=>`<li><a href="${url(s.url)}"${luar(s.url)} aria-label="${esc(s.label)}" title="${esc(s.label)}">${ikon(s.jenis)}</a></li>`).join('')}</ul>`:'';
 
@@ -40,7 +41,7 @@ function tentang(d){const p=d.profil,foto=gambar(p.foto),fakta=[['lokasi','Lokas
   const nama=esc(rapih(p.nama));
   return `<section id="tentang" aria-label="Tentang saya">
   <div class="stage" id="stage">
-    <picture><source media="(max-width:600px)" srcset="img/piknik-ponsel.webp"><source media="(max-width:1099px)" srcset="img/piknik-tinggi.webp"><img class="bg" srcset="img/piknik-lebar-s.webp 1360w, img/piknik-lebar.webp 2048w" sizes="100vw" src="img/piknik-lebar-s.webp" alt="Kain piknik kotak pink di atas rumput, dengan laptop pink penuh stiker, kamera digital, stroberi, dan kue hati" decoding="async" fetchpriority="low"></picture>
+    <picture><source media="(max-width:600px)" srcset="img/piknik-ponsel.webp"><source media="(max-width:1099px)" srcset="img/piknik-tinggi.webp"><img class="bg" srcset="img/piknik-lebar-s.webp 1360w, img/piknik-lebar.webp 2048w" sizes="100vw" src="img/piknik-lebar-s.webp" alt="Kain piknik kotak pink di atas rumput, dengan laptop aluminium pink yang terbuka, kamera digital, stroberi, dan kue hati" decoding="async" fetchpriority="low"></picture>
     <div class="map" id="map">${hal.map((h,i)=>{const n=hal[(i+1)%hal.length];return `
       <article class="berkas k-${h[0]}${i?'':' aktif'}" style="--i:${i};--d:${i}"><picture><source media="(max-width:1099px)" srcset="img/arsip-tinggi-${h[0]}-${i}.webp"><img class="am" src="img/arsip-lebar-${h[0]}-${i}.webp" alt="" draggable="false" decoding="async"></picture>
         <button type="button" class="lab" aria-expanded="${!i}" aria-controls="h-${h[0]}">${h[1]}</button>
@@ -52,7 +53,6 @@ function tentang(d){const p=d.profil,foto=gambar(p.foto),fakta=[['lokasi','Lokas
       <div class="kd"><i class="lubang"></i>${foto?`<img src="${foto}" alt="Foto ${nama}" draggable="false">`:`<span class="inisial">${esc((p.nama||'?')[0])}</span>`}<b>${nama}</b><small>${esc(p.peran)}</small><i class="kilau"></i></div>
       <div class="kd kb0"><i class="lubang"></i><strong>Halo!</strong><span>${esc(p.status)}</span><em>${esc(p.email)}</em><i class="kilau"></i></div></div></div><img class="kait" src="img/kait.webp" alt="" draggable="false"></div>
     <img class="kenop" src="img/gantungan.webp" alt="" draggable="false">
-    <div class="note"><strong>Tekan kameranya!</strong><span>Putar sudut fotonya. Ketuk untuk membalik.</span><button type="button" id="jepret">Jepret</button></div>
     <div id="fotos"></div>
     <div class="cam" id="cam" aria-hidden="true"><picture><source media="(max-width:1099px)" srcset="img/kamera-tinggi.webp"><img src="img/kamera-lebar.webp" alt="" loading="lazy"></picture></div>
     <button class="press" id="press" type="button" aria-label="Jepret dan cetak foto"></button>
@@ -80,10 +80,10 @@ function project(d){const kat=Object.fromEntries((d.kategori||[]).map(k=>[k.id,k
 function rinci(d){const kat=Object.fromEntries((d.kategori||[]).map(k=>[k.id,k.nama])),P=(d.project||[]).filter(p=>p.tampil!==false);
   return P.map((p,i)=>{const n=P[(i+1)%P.length],g=[p.sampul&&{src:p.sampul,alt:'Sampul '+p.judul},...(p.galeri||[])].filter(x=>x&&gambar(x.src));
   return `<template id="p-${esc(p.id)}"><article class="rincian">
-  <div class="info"><h2 id="rj">${esc(p.judul)}</h2><p class="rk">${esc(p.ringkas)}</p>
+  <div class="info"><div class="info-in"><h2 id="rj">${esc(p.judul)}</h2><p class="rk">${esc(p.ringkas)}</p>
     ${(p.tautan||[]).filter(t=>t.url).length?`<div class="tk">${p.tautan.filter(t=>t.url).map((t,k)=>`<a class="tbl${k?' dua':''}" href="${url(t.url)}"${luar(t.url)}>${esc(t.label||'Buka tautan')}${ikon('arrow')}</a>`).join('')}</div>`:''}
     <dl><div><dt>Bidang</dt><dd>${esc(kat[p.kategori]||'')}</dd></div>${p.tahun?`<div><dt>Tahun</dt><dd>${esc(p.tahun)}</dd></div>`:''}${p.peran?`<div><dt>Peran</dt><dd>${esc(p.peran)}</dd></div>`:''}${p.alat?.length?`<div><dt>Alat</dt><dd>${p.alat.map(esc).join(', ')}</dd></div>`:''}</dl>
-    <div class="tx">${paragraf(p.isi)}</div></div>
+    <div class="tx">${paragraf(p.isi)}</div></div></div>
   <div class="gl">${g.map((x,k)=>`<figure><img src="${gambar(x.src)}" alt="${esc(x.alt)}"${k?' loading="lazy"':''}>${k&&x.alt?`<figcaption>${esc(x.alt)}</figcaption>`:''}</figure>`).join('')}</div>
   ${P.length>1?`<a class="lanjut" href="#p-${esc(n.id)}" data-id="${esc(n.id)}"><span>Project berikutnya</span><strong>${esc(n.judul)}</strong>${ikon('arrow')}</a>`:''}</article></template>`}).join('\n')}
 

@@ -75,7 +75,7 @@
     busy=true;f.mode='print';f.p=-.35;f.x=G.ox;f.y=G.oy;f.r=G.cr;f.n.style.visibility='visible';draw(f);go()}
   measure();const ro=new ResizeObserver(measure);ro.observe(stage);
   { const f=make();f.x=G.rest[0]-(G.W>40?.8:0);f.y=G.rest[1]+.6;f.r=-.13;f.dev=0;f.t.style.opacity=0;draw(f) }
-  $('press').onclick=$('jepret').onclick=()=>shoot(true);
+  $('press').onclick=()=>shoot(true);
   const see=new IntersectionObserver(es=>{if(es[0].isIntersecting){see.disconnect();if(!calm)setTimeout(()=>shoot(false),500)}},{threshold:.6});see.observe($('press'));
   }
 }

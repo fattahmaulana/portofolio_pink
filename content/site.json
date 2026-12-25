@@ -1,6 +1,6 @@
 {
   "seo": {
-    "judul": "Portofolio Nama Kamu",
+    "judul": "Portofolio Arilla",
     "deskripsi": "Portofolio web design, social media, dan akuntansi. Lihat project, pendidikan, dan kontak."
   },
   "profil": {
@@ -14,11 +14,6 @@
   },
   "pendidikan": [
     {
-      "tempat": "ASHALINA LANGUAGE CENTER",
-      "bidang": "KURSUS BAHASA MANDARIN",
-      "tahun": "2026-Sekarang"
-    },
-    {
       "tempat": "POLITEKNIK NEGERI SEMARANG",
       "bidang": "AKUNTANSI - D IV KOMPUTERISASI AKUNTANSI",
       "tahun": "2022-2026"
@@ -27,6 +22,11 @@
       "tempat": "SMA NEGERI 1 KALIWUNGU",
       "bidang": "IPA",
       "tahun": "2019-2022"
+    },
+    {
+      "tempat": "ASHALINA LANGUAGE CENTER",
+      "bidang": "KURSUS BAHASA MANDARIN",
+      "tahun": "2026-Sekarang"
     }
   ],
   "pengalaman": [
@@ -112,17 +112,8 @@
       "peran": "Perencanaan, Design, dan Pengembangan",
       "ringkas": "Rancang Bangun Sistem Informasi Akuntansi pada Dbranjang Pusat Oleh-oleh Khas Kab. Semarang Subsistem: Pembelian dan Persediaan",
       "isi": "Project ini bertujuan untuk merancang dan membangun sistem informasi \nakuntansi pembelian dan persediaan pada UMKM Dbranjang. Sistem ini \ndikembangkan untuk menghasilkan laporan yang berasal dari semua transaksi \ndalam pembelian dan laporan berdasarkan pengelolaan persediaan guna \nmeningkatkan efisiensi operasional dan akurasi pengelolaan data transaksi \npada UMKM Dbranjang.",
-      "sampul": "img/contoh/web-1.webp",
-      "galeri": [
-        {
-          "src": "img/contoh/web-1b.webp",
-          "alt": "Halaman pembuka situs"
-        },
-        {
-          "src": "img/contoh/web-1c.webp",
-          "alt": "Bagian tentang saya"
-        }
-      ],
+      "sampul": "uploads/media-generation-jadikan-gambar-1-sepert-ac288e0dc3.webp",
+      "galeri": [],
       "alat": [
         "Laravel",
         "Visual Studio Code",
@@ -140,13 +131,8 @@
       "peran": "Perencanaan, Design, dan Pengembangan",
       "ringkas": "",
       "isi": "Warung Geva adalah toko kelontong berbasis e-commerce yang menyediakan \nberbagai macam kebutuhan pokok sehari-hari atau sembako dengan konsep \nmodern. Dengan memanfaatkan teknologi e-commerce melalui platform CodeIgniter, \nWarung Geva mengelola sistem penjualan, stok barang, dan pelaporan transaksi \nsecara efisien. Warung Geva juga menyesuaikan desain situs web toko agar \nmenarik, responsif, dan ramah pengguna, terutama bagi kalangan masyarakat yang \nmulai beralih berbelanja kebutuhan pokok secara daring.",
-      "sampul": "img/contoh/akun-1.webp",
-      "galeri": [
-        {
-          "src": "img/contoh/akun-1b.webp",
-          "alt": "Ringkasan laporan kas"
-        }
-      ],
+      "sampul": "uploads/laptop-modern-di-latar-merah-muda-4aef687691.webp",
+      "galeri": [],
       "alat": [
         "CodeIgniter",
         "Visual Studio Code",
