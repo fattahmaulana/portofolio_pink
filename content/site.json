@@ -32,7 +32,7 @@
   "pengalaman": [
     {
       "tempat": "PLN ULP SEMARANG BARAT",
-      "bidang": "ADMINISTRASI ARSIP",
+      "bidang": "PKL - ADMINISTRASI ARSIP",
       "tahun": "2025"
     },
     {
@@ -185,5 +185,15 @@
     "img/stiker/kacamata.webp",
     "img/stiker/kamera.webp",
     "img/stiker/daisy.webp"
+  ],
+  "stikerLaptop": [
+    "img/stiker/kucing.webp",
+    "img/stiker/boba.webp",
+    "img/stiker/awan.webp",
+    "img/stiker/bunga.webp",
+    "img/stiker/stroberi.webp",
+    "img/stiker/daisy.webp",
+    "img/stiker/kalkulator.webp",
+    "img/stiker/cupcake.webp"
   ]
 }
