@@ -84,8 +84,8 @@ function rinci(d){const kat=Object.fromEntries((d.kategori||[]).map(k=>[k.id,k.n
     ${(p.tautan||[]).filter(t=>t.url).length?`<div class="tk">${p.tautan.filter(t=>t.url).map((t,k)=>`<a class="tbl${k?' dua':''}" href="${url(t.url)}"${luar(t.url)}>${esc(t.label||'Buka tautan')}${ikon('arrow')}</a>`).join('')}</div>`:''}
     <dl><div><dt>Bidang</dt><dd>${esc(kat[p.kategori]||'')}</dd></div>${p.tahun?`<div><dt>Tahun</dt><dd>${esc(p.tahun)}</dd></div>`:''}${p.peran?`<div><dt>Peran</dt><dd>${esc(p.peran)}</dd></div>`:''}${p.alat?.length?`<div><dt>Alat</dt><dd>${p.alat.map(esc).join(', ')}</dd></div>`:''}</dl>
     <div class="tx">${paragraf(p.isi)}</div></div></div>
-  <div class="gl">${g.map((x,k)=>`<figure><img src="${gambar(x.src)}" alt="${esc(x.alt)}"${k?' loading="lazy"':''}>${k&&x.alt?`<figcaption>${esc(x.alt)}</figcaption>`:''}</figure>`).join('')}</div>
-  ${P.length>1?`<a class="lanjut" href="#p-${esc(n.id)}" data-id="${esc(n.id)}"><span>Project berikutnya</span><strong>${esc(n.judul)}</strong>${ikon('arrow')}</a>`:''}</article></template>`}).join('\n')}
+  <div class="kolom"><div class="gl">${g.map((x,k)=>`<figure><img src="${gambar(x.src)}" alt="${esc(x.alt)}"${k?' loading="lazy"':''}>${k&&x.alt?`<figcaption>${esc(x.alt)}</figcaption>`:''}</figure>`).join('')}</div></div>
+  ${P.length>1?`<a class="lanjut" href="#p-${esc(n.id)}" data-id="${esc(n.id)}"><span>Project berikutnya</span><strong>${esc(n.judul)}</strong><i>${ikon('arrow')}</i></a>`:''}</article></template>`}).join('\n')}
 
 const TEMPAT=[[6,21,-12],[90,20,10],[23,16,-9],[92,43,12],[76,15,-8],[12,61,-6],[50,11,7],[27,73,8],[68,73,-7],[93,74,-12]],
  TEMPAT_HP=[[5,13,-12],[79,12,10],[42,9,-6],[80,47,12],[8,46,-10],[24,55,-6],[64,56,9],[6,64,8],[44,65,-8],[82,66,6]];
