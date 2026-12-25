@@ -7,7 +7,7 @@
     "nama": "Geva Arilla Putriana",
     "peran": "Staff Keuangan & Akuntansi",
     "foto": "uploads/3a721c4e-d86c-4fa4-b74a-56143be277a3-5f42c487a7.png",
-    "bio": "Saya fresh graduate D4 Komputerisasi Akuntansi, Jurusan Akuntansi, Politeknik Negeri Semarang, tahun 2026.",
+    "bio": "Saya Geva Arilla Putriana merupakan fresh graduate program studi D4 Komputerisasi Akuntansi jurusan \nAkuntansi di Politeknik Negeri Semarang tahun 2026.",
     "lokasi": "Indonesia",
     "status": "Terbuka untuk project baru",
     "email": "gevaarilla@gmail.com"
@@ -84,30 +84,29 @@
   ],
   "pita": [
     "Web design",
-    "Social media",
     "Akuntansi"
   ],
   "kategori": [
     {
       "id": "web-design",
-      "nama": "Web design"
+      "nama": "Dbranjang"
     },
     {
       "id": "akuntansi",
-      "nama": "Akuntansi"
+      "nama": "Warung Geva"
     }
   ],
-  "projectJudul": "Project pilihan",
-  "projectTeks": "Pilih satu untuk melihat prosesnya, gambar hasilnya, dan tautannya.",
+  "projectJudul": "PROJECT",
+  "projectTeks": "",
   "project": [
     {
       "id": "portofolio-pink",
-      "judul": "Portofolio pink",
+      "judul": "Sistem Informasi Akuntansi pada UMKM Dbranjang",
       "kategori": "web-design",
       "tahun": "2026",
-      "peran": "Desain dan pengembangan",
-      "ringkas": "Situs portofolio 3D dengan padang rumput yang bisa disentuh.",
-      "isi": "Project contoh. Tulis tujuan project di sini.\n\nLalu ceritakan apa yang kamu kerjakan dan hasilnya.",
+      "peran": "Perencanaan, Design, dan Pengembangan",
+      "ringkas": "Rancang Bangun Sistem Informasi Akuntansi pada Dbranjang Pusat Oleh-oleh Khas Kab. Semarang Subsistem: Pembelian dan Persediaan",
+      "isi": "Project ini bertujuan untuk merancang dan membangun sistem informasi \nakuntansi pembelian dan persediaan pada UMKM Dbranjang. Sistem ini \ndikembangkan untuk menghasilkan laporan yang berasal dari semua transaksi \ndalam pembelian dan laporan berdasarkan pengelolaan persediaan guna \nmeningkatkan efisiensi operasional dan akurasi pengelolaan data transaksi \npada UMKM Dbranjang.",
       "sampul": "img/contoh/web-1.webp",
       "galeri": [
         {
@@ -120,26 +119,22 @@
         }
       ],
       "alat": [
-        "Figma",
-        "Three.js",
-        "Blender"
+        "Laravel",
+        "Visual Studio Code",
+        "Laragon",
+        "Web Browser"
       ],
-      "tautan": [
-        {
-          "label": "Buka situs",
-          "url": "https://contoh.com"
-        }
-      ],
+      "tautan": [],
       "tampil": true
     },
     {
       "id": "laporan-kas",
-      "judul": "Laporan kas toko",
+      "judul": "Warung Geva",
       "kategori": "akuntansi",
-      "tahun": "2025",
-      "peran": "Pembukuan",
-      "ringkas": "Laporan bulanan yang bisa dibaca pemilik toko tanpa istilah rumit.",
-      "isi": "Project contoh. Samarkan angka klien sebelum kamu mengunggah laporan asli.",
+      "tahun": "2026",
+      "peran": "Perencanaan, Design, dan Pengembangan",
+      "ringkas": "",
+      "isi": "Warung Geva adalah toko kelontong berbasis e-commerce yang menyediakan \nberbagai macam kebutuhan pokok sehari-hari atau sembako dengan konsep \nmodern. Dengan memanfaatkan teknologi e-commerce melalui platform CodeIgniter, \nWarung Geva mengelola sistem penjualan, stok barang, dan pelaporan transaksi \nsecara efisien. Warung Geva juga menyesuaikan desain situs web toko agar \nmenarik, responsif, dan ramah pengguna, terutama bagi kalangan masyarakat yang \nmulai beralih berbelanja kebutuhan pokok secara daring.",
       "sampul": "img/contoh/akun-1.webp",
       "galeri": [
         {
@@ -148,7 +143,10 @@
         }
       ],
       "alat": [
-        "Excel"
+        "CodeIgniter",
+        "Visual Studio Code",
+        "MySql",
+        "Web Browser"
       ],
       "tautan": [],
       "tampil": true
