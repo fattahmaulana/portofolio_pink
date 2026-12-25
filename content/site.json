@@ -101,12 +101,12 @@
   "project": [
     {
       "id": "portofolio-pink",
-      "judul": "Sistem Informasi Akuntansi pada UMKM Dbranjang Subsistem: Pembelian dan Persediaan",
+      "judul": "Sistem Informasi Akuntansi pada UMKM Dbranjang",
       "kategori": "web-design",
       "tahun": "2026",
       "peran": "Perencanaan, Design, dan Pengembangan",
       "ringkas": "Rancang Bangun Sistem Informasi Akuntansi pada Dbranjang Pusat Oleh-oleh Khas Kab. Semarang Subsistem: Pembelian dan Persediaan",
-      "isi": "",
+      "isi": "Project ini bertujuan untuk merancang dan membangun sistem informasi \nakuntansi pembelian dan persediaan pada UMKM Dbranjang. Sistem ini \ndikembangkan untuk menghasilkan laporan yang berasal dari semua transaksi \ndalam pembelian dan laporan berdasarkan pengelolaan persediaan guna \nmeningkatkan efisiensi operasional dan akurasi pengelolaan data transaksi \npada UMKM Dbranjang.",
       "sampul": "img/contoh/web-1.webp",
       "galeri": [
         {
@@ -134,7 +134,7 @@
       "tahun": "2026",
       "peran": "Perencanaan, Design, dan Pengembangan",
       "ringkas": "",
-      "isi": "Project contoh. Samarkan angka klien sebelum kamu mengunggah laporan asli.",
+      "isi": "Warung Geva adalah toko kelontong berbasis e-commerce yang menyediakan \nberbagai macam kebutuhan pokok sehari-hari atau sembako dengan konsep \nmodern. Dengan memanfaatkan teknologi e-commerce melalui platform CodeIgniter, \nWarung Geva mengelola sistem penjualan, stok barang, dan pelaporan transaksi \nsecara efisien. Warung Geva juga menyesuaikan desain situs web toko agar \nmenarik, responsif, dan ramah pengguna, terutama bagi kalangan masyarakat yang \nmulai beralih berbelanja kebutuhan pokok secara daring.",
       "sampul": "img/contoh/akun-1.webp",
       "galeri": [
         {
