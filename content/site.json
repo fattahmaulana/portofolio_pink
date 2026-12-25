@@ -22,12 +22,17 @@
       "tempat": "SMA NEGERI 1 KALIWUNGU",
       "bidang": "IPA",
       "tahun": "2019-2022"
+    },
+    {
+      "tempat": "ASHALINA LANGUAGE CENTER",
+      "bidang": "KURSUS BAHASA MANDARIN",
+      "tahun": "2026-Sekarang"
     }
   ],
   "pengalaman": [
     {
       "tempat": "PLN ULP SEMARANG BARAT",
-      "bidang": "Administrasi Arsip & Piutang",
+      "bidang": "ADMINISTRASI ARSIP",
       "tahun": "2025"
     },
     {
@@ -43,19 +48,20 @@
   ],
   "keahlian": [
     {
-      "nama": "Web",
+      "nama": "Soft Skills",
       "isi": [
-        "HTML",
-        "CSS",
-        "Framer"
+        "Kolaborasi Tim",
+        "Disiplin",
+        "Mudah Beradaptasi",
+        "Manajemen Waktu"
       ]
     },
     {
-      "nama": "Akuntansi",
+      "nama": "Tools",
       "isi": [
-        "Excel",
-        "Pembukuan",
-        "Laporan kas"
+        "Microsoft Office",
+        "Myob",
+        "Microsoft Visual Basic"
       ]
     }
   ],
