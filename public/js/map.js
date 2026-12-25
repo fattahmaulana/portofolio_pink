@@ -16,6 +16,9 @@ const css=n=>parseFloat(getComputedStyle(sec).getPropertyValue(n));
     const g=l.animate([{transform:a1,zIndex:zd,easing:'cubic-bezier(.3,0,.4,1)'},{transform:`translate(${-kiri*5.5*u}px,${(1+s*1.6)*u}px) rotate(${-kiri*5}deg) scale(1.03)`,zIndex:zd,offset:.42},{transform:`translate(${-kiri*5.4*u}px,${(1.3+s*1.6)*u}px) rotate(${-kiri*4.8}deg) scale(1.03)`,zIndex:zl,offset:.43,easing:'cubic-bezier(.2,.9,.3,1)'},{transform:a2,zIndex:zl}],o);
     d.animate([{transform:b1,zIndex:zl,easing:'cubic-bezier(.3,0,.4,1)'},{transform:`translate(${kiri*7*u}px,${6*u}px) rotate(${kiri*6}deg)`,zIndex:zl,offset:.42},{transform:`translate(${kiri*6.9*u}px,${5.8*u}px) rotate(${kiri*5.8}deg)`,zIndex:zd,offset:.43,easing:'cubic-bezier(.2,.8,.2,1)'},{transform:b2,zIndex:zd}],o);
     g.finished.catch(()=>{}).then(()=>{sibuk=false;l.style.transition=d.style.transition=''})};
+  // Teks yang panjang diperkecil sedikit supaya muat. Kalau masih lebih, lembarnya bisa digulir.
+  const muat=()=>L.forEach(l=>{const h=l.querySelector('.hal');let f=1;h.style.fontSize='';const awal=parseFloat(getComputedStyle(h).fontSize);while(h.scrollHeight>h.clientHeight+1&&f>.88)h.style.fontSize=awal*(f-=.02)+'px'});
+  muat();document.fonts?.ready.then(muat);let jm;addEventListener('resize',()=>{clearTimeout(jm);jm=setTimeout(muat,150)});
   kup.addEventListener('click',()=>{pernah=true;atur(!map.classList.contains('buka'))});$('sampul').addEventListener('click',()=>{pernah=true;atur(true)});
   let geser=false;
   for(const l of L){let p=null;
