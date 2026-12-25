@@ -30,32 +30,28 @@ const SINGKAT=new Set('SMA SMK SMP MAN SMKN SMAN SD MI MTS IPA IPS PLN ULP UPT U
 export const rapih=v=>{v=String(v??'').replace(/\s+/g,' ').trim();if(!/[A-Z]{4}/.test(v)||/[a-z]/.test(v))return v;
   return v.split(' ').map((k,i)=>{const h=k.replace(/[^A-Z]/g,'');if(!h||SINGKAT.has(h)||/^[IVX]+$/.test(h)||/^D$/.test(h)||h.length<6&&!/[AIUEO]/.test(h))return k;const l=k.toLowerCase();return i&&KECIL.has(l)?l:l.replace(/[a-z]/,c=>c.toUpperCase())}).join(' ').replace(/-([a-z])/g,(m,c)=>'-'+c.toUpperCase())};
 const rentang=v=>esc(String(v??'').replace(/(\d{4})\s*[-\u2013\u2014]\s*/g,'$1 - ').trim());
-const lini=a=>`<ol class="lini">${a.map(p=>`<li>${p.tahun?`<small>${rentang(p.tahun)}</small>`:''}<b>${esc(rapih(p.tempat))}</b>${p.bidang?`<span>${esc(rapih(p.bidang))}</span>`:''}</li>`).join('')}</ol>`;
-// Coretan kecil di pojok tiap lembar
-const coret=(d,w='')=>`<svg class="coret" viewBox="0 0 64 64" aria-hidden="true">${w}<path d="${d}"/></svg>`;
-const CORET={profil:coret('M32 25c-2-9 1-15 6-15 6 1 5 9-2 15 7-5 15-4 16 2 0 6-9 7-16 3 6 5 8 13 3 16-6 2-9-6-8-15-2 8-8 14-13 11-5-4 0-11 8-14-8 2-16-1-15-7 2-6 11-3 21 4M31 45c-1 6-1 10 1 15M32 54c4-5 8-6 12-5','<path class="w" style="--c:#ff8fbd" d="M31 26 38 10l5 6-6 10 14 1-2 7-13-3 7 13-5 4-6-12-9 12-5-5 8-10-15-3 2-6Z"/>'),
- pendidikan:coret('M5 25C15 20 24 16 33 11c8 4 17 8 26 14-9 5-18 9-27 13C23 34 14 30 5 25M17 32c0 5 0 9 1 14 8 6 20 6 28 0 1-5 1-9 1-14M58 26c1 7 0 12 1 18M59 44c-3 3-3 6-2 10M59 44c3 3 3 6 2 9','<path class="w" style="--c:#1b16f0" d="M7 25 34 12l24 13-26 12Z"/>'),
- pengalaman:coret('M8 21c16-1 32-2 48 0 1 11 1 21 0 32-16 1-32 1-48-1-1-10-1-20 0-31M23 20c0-4 0-8 2-10 5-1 10-1 15 0 2 2 2 6 2 10M8 33c7 4 14 6 20 6M37 39c7 0 13-2 19-5M28 35c3-1 6-1 9 0 0 3 0 6-1 8-3 1-5 1-8 0Z','<path class="w" style="--c:#ff5a3c" d="M10 24h45v28H10Z"/>'),
- keahlian:coret('M14 7c12-1 24-1 36 0 1 16 1 33 0 50-12 1-24 1-36 0-1-17-1-34 0-50M20 14c8-1 16-1 24 0 1 3 1 7 0 10-8 1-16 1-24 0-1-3-1-7 0-10M21 33h3M31 33h3M41 33h3M21 42h3M31 42h3M21 50h3M31 50h3M42 42c1 3 1 6 0 9','<path class="w" style="--c:#ff4f96" d="M21 16h22v8H21Z"/>')};
+const lini=(a,ik)=>`<ol class="lini">${a.map(p=>`<li><span class="ubin">${ikon(ik)}</span><div><b>${esc(rapih(p.tempat))}</b>${p.bidang?`<span>${esc(rapih(p.bidang))}</span>`:''}${p.tahun?`<small>${rentang(p.tahun)}</small>`:''}</div></li>`).join('')}</ol>`;
 function tentang(d){const p=d.profil,foto=gambar(p.foto),fakta=[['lokasi','Lokasi',p.lokasi],['tas','Status',p.status]].filter(x=>x[2]);
   const hal=[
-    ['profil','Profil',`<p class="nm">${esc(rapih(p.nama))}</p><p class="pr">${esc(p.peran)}</p><p class="bio">${esc(p.bio)}</p>${fakta.length?`<ul class="fakta">${fakta.map(([i,a,b])=>`<li>${ikon(i)}<span class="sr">${a}: </span>${esc(b)}</li>`).join('')}</ul>`:''}${d.sosial?.length?`<ul class="kanal">${d.sosial.map(s=>`<li><a href="${url(s.url)}"${luar(s.url)}>${ikon(s.jenis)}${esc(s.label)}</a></li>`).join('')}</ul>`:''}`],
-    ...(d.pendidikan?.length?[['pendidikan','Pendidikan',lini(d.pendidikan)]]:[]),
-    ...(d.pengalaman?.length?[['pengalaman','Pengalaman',lini(d.pengalaman)]]:[]),
-    ...(d.keahlian?.length?[['keahlian','Keahlian',d.keahlian.map(k=>`<div class="grup"><h4>${esc(rapih(k.nama))}</h4><ul class="alat">${(k.isi||[]).map(i=>`<li>${esc(rapih(i))}</li>`).join('')}</ul></div>`).join('')]]:[])],n=hal.length;
-  const nama=esc(rapih(p.nama)),gb=(b,k)=>`<picture><source media="(max-width:1099px)" srcset="img/map-${b}-tinggi.webp"><img class="${k}" src="img/map-${b}-lebar.webp" alt="" draggable="false" decoding="async"></picture>`;
+    ['profil','Profil',`<h3 class="nm">${esc(rapih(p.nama))}</h3><p class="pr">${esc(p.peran)}</p><p class="bio">${esc(p.bio)}</p>${fakta.length?`<ul class="fakta">${fakta.map(([i,a,b])=>`<li><span class="ubin">${ikon(i)}</span><div><small>${a}</small><b>${esc(b)}</b></div></li>`).join('')}</ul>`:''}${d.sosial?.length?`<ul class="kanal">${d.sosial.map(s=>`<li><a href="${url(s.url)}"${luar(s.url)}>${ikon(s.jenis)}${esc(s.label)}</a></li>`).join('')}</ul>`:''}`],
+    ...(d.pendidikan?.length?[['pendidikan','Pendidikan',`<h3>Riwayat pendidikan</h3>${lini(d.pendidikan,'topi')}`]]:[]),
+    ...(d.pengalaman?.length?[['pengalaman','Pengalaman',`<h3>Pengalaman</h3>${lini(d.pengalaman,'tas')}`]]:[]),
+    ...(d.keahlian?.length?[['keahlian','Keahlian',`<h3>Keahlian</h3>${d.keahlian.map(k=>`<div class="grup"><h4>${esc(rapih(k.nama))}</h4><ul class="alat">${(k.isi||[]).map(i=>`<li>${esc(rapih(i))}</li>`).join('')}</ul></div>`).join('')}`]]:[])];
+  const nama=esc(rapih(p.nama));
   return `<section id="tentang" aria-label="Tentang saya">
   <div class="stage" id="stage">
     <picture><source media="(max-width:600px)" srcset="img/piknik-ponsel.webp"><source media="(max-width:1099px)" srcset="img/piknik-tinggi.webp"><img class="bg" srcset="img/piknik-lebar-s.webp 1360w, img/piknik-lebar.webp 2048w" sizes="100vw" src="img/piknik-lebar-s.webp" alt="Kain piknik kotak pink di atas rumput, dengan laptop pink penuh stiker, kamera digital, stroberi, dan kue hati" decoding="async" fetchpriority="low"></picture>
-    <div class="map buka" id="map" style="--n:${n}">
-      <div class="punggung-map" id="punggung">${gb('belakang','mb')}<button type="button" class="kuping" id="kuping" aria-expanded="true" aria-controls="tumpuk"><span>Tutup map</span></button></div>
-      <div class="sampul" id="sampul"><div class="sm-dalam"></div><div class="sm-luar">${gb('depan','md')}<span class="label"><small>Tentang</small><b>${nama}</b></span></div></div>
-      <div class="tumpuk" id="tumpuk">${hal.map((h,i)=>`<article class="lbr l-${h[0]}" data-s="${i?i-1+(4-n):3}"><h3><button type="button" aria-pressed="${!i}">${h[1]}</button></h3>${CORET[h[0]]}<div class="hal"${i?' inert':''}>${h[2]}</div></article>`).join('')}</div>
+    <div class="map" id="map">${hal.map((h,i)=>{const n=hal[(i+1)%hal.length];return `
+      <article class="berkas k-${h[0]}${i?'':' aktif'}" style="--i:${i};--d:${i}"><picture><source media="(max-width:1099px)" srcset="img/arsip-tinggi-${h[0]}-${i}.webp"><img class="am" src="img/arsip-lebar-${h[0]}-${i}.webp" alt="" draggable="false" decoding="async"></picture>
+        <button type="button" class="lab" aria-expanded="${!i}" aria-controls="h-${h[0]}">${h[1]}</button>
+        <div class="hal" id="h-${h[0]}"${i?' inert':''}><img class="klip" src="img/klip.webp" alt="" loading="lazy" draggable="false"><div class="isi-hal">${h[2]}</div>
+          ${hal.length>1?`<div class="kaki-hal"><span class="titik" aria-hidden="true">${hal.map((_,k)=>`<i${k===i?' class="on"':''}></i>`).join('')}</span><button type="button" class="berikut">${i===hal.length-1?'Kembali ke':'Lanjut ke'} ${n[1]}${ikon('kanan')}</button></div>`:''}</div></article>`}).join('')}
     </div>
-    <svg class="tali" id="tali" aria-hidden="true"><g></g></svg>
+    <svg class="tali" id="tali" aria-hidden="true"><g></g></svg><span id="tempat3d" hidden></span>
     <div class="gantung" id="gantung"><div class="kg" id="kg" role="button" tabindex="0" aria-label="Kartu nama ${nama}. Tarik untuk mengayun, ketuk untuk membalik."><div class="kg3">
       <div class="kd"><i class="lubang"></i>${foto?`<img src="${foto}" alt="Foto ${nama}" draggable="false">`:`<span class="inisial">${esc((p.nama||'?')[0])}</span>`}<b>${nama}</b><small>${esc(p.peran)}</small><i class="kilau"></i></div>
       <div class="kd kb0"><i class="lubang"></i><strong>Halo!</strong><span>${esc(p.status)}</span><em>${esc(p.email)}</em><i class="kilau"></i></div></div></div><img class="kait" src="img/kait.webp" alt="" draggable="false"></div>
+    <img class="kenop" src="img/gantungan.webp" alt="" draggable="false">
     <div class="note"><strong>Tekan kameranya!</strong><span>Putar sudut fotonya. Ketuk untuk membalik.</span><button type="button" id="jepret">Jepret</button></div>
     <div id="fotos"></div>
     <div class="cam" id="cam" aria-hidden="true"><picture><source media="(max-width:1099px)" srcset="img/kamera-tinggi.webp"><img src="img/kamera-lebar.webp" alt="" loading="lazy"></picture></div>
@@ -132,7 +128,7 @@ document.fonts?document.fonts.load('800 20px Funnel').finally(()=>muat.siap(0)):
 addEventListener('DOMContentLoaded',()=>{const g=[...document.querySelectorAll('.stage .bg,.stage .semak,.cam img')];let n=0;const t=()=>muat.siap(1,++n/g.length);g.forEach(i=>i.decode().then(t,t));if(!g.length)muat.siap(1)})}</script>`;
 
 export function render(d,{base='',pratinjau=false}={}){
-  const data=JSON.stringify({kamera:(d.kamera||[]).filter(k=>gambar(k.src)).map(k=>({src:String(k.src),depan:String(k.depan||''),belakang:String(k.belakang||'')}))}).replace(/</g,'\\u003c');
+  const data=JSON.stringify({kamera:(d.kamera||[]).filter(k=>gambar(k.src)).map(k=>({src:String(k.src),depan:String(k.depan||''),belakang:String(k.belakang||'')})),kartu:{nama:rapih(d.profil.nama),peran:String(d.profil.peran||''),status:String(d.profil.status||''),lokasi:String(d.profil.lokasi||''),email:String(d.profil.email||''),foto:gambar(d.profil.foto)?String(d.profil.foto):''}}).replace(/</g,'\\u003c');
   return `<!DOCTYPE html>
 <html lang="id"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
