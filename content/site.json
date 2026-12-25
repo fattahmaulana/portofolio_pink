@@ -89,7 +89,7 @@
   "kategori": [
     {
       "id": "web-design",
-      "nama": "DeBranjang"
+      "nama": "Dbranjang"
     },
     {
       "id": "akuntansi",
@@ -101,11 +101,11 @@
   "project": [
     {
       "id": "portofolio-pink",
-      "judul": "Rancang Bangun Sistem Informasi Akuntansi pada Dbranjang Pusat Oleh-oleh Khas Kab. Semaran",
+      "judul": "Sistem Informasi Akuntansi pada UMKM Dbranjang Subsistem: Pembelian dan Persediaan",
       "kategori": "web-design",
       "tahun": "2026",
       "peran": "Perencanaan, Design, dan Pengembangan",
-      "ringkas": "",
+      "ringkas": "Rancang Bangun Sistem Informasi Akuntansi pada Dbranjang Pusat Oleh-oleh Khas Kab. Semarang Subsistem: Pembelian dan Persediaan",
       "isi": "",
       "sampul": "img/contoh/web-1.webp",
       "galeri": [
