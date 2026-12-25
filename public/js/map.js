@@ -12,7 +12,6 @@ const css=n=>parseFloat(getComputedStyle(sec).getPropertyValue(n));
     L.forEach(x=>x.classList.remove('masuk'));if(!calm){void l.offsetWidth;l.classList.add('masuk')}};
   L.forEach((l,i)=>{const b=l.querySelector('.lab');b.addEventListener('click',()=>buka(i));
     b.addEventListener('keydown',e=>{const d={ArrowRight:1,ArrowLeft:-1}[e.key];if(d){e.preventDefault();buka((i+d+L.length)%L.length,true)}});
-    l.querySelector('.berikut')?.addEventListener('click',()=>buka((i+1)%L.length,true));
     let p=null;l.addEventListener('touchstart',e=>{p=e.touches.length===1?[e.touches[0].clientX,e.touches[0].clientY]:null},{passive:true});
     l.addEventListener('touchend',e=>{if(!p)return;const t=e.changedTouches[0],dx=t.clientX-p[0],dy=t.clientY-p[1];p=null;if(abs(dx)>55&&abs(dx)>abs(dy)*1.8)buka(max(0,min(L.length-1,aktif+(dx<0?1:-1))))},{passive:true})});
   susun();

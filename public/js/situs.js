@@ -97,7 +97,9 @@ $$('.brg').forEach(el=>{let x=0,y=0,r=0,vx=0,vy=0,vr=0,p=null,on=false,raf=0,l=0
    Bagian di sisi A dicerminkan terhadap garis itu, jadi terlihat punggung stiker. */
 let tumpuk=1;
 $$('.stk').forEach(el=>{
-  const src=$('img',el).getAttribute('src'),alam=$('img',el);let W=0,H=0,sudut=0,mode='',A,G,C,P,V={x:0,y:0},px=0,py=0,ox=0,oy=0,rot=0,vr=0,sk=1,raf=0,l=0,L=null,depan,punggung,cahaya,bayang;
+  const src=$('img',el).getAttribute('src'),alam=$('img',el),laptop=el.classList.contains('sl'),gsr=laptop?'-50%':'0px';
+  // Stiker laptop hanya bisa menempel di tutup laptop yang terlihat, stiker lain di mana saja di kaki halaman
+  const batas=()=>{if(!laptop){const k=kaki.getBoundingClientRect();return{left:k.left+20,right:k.right-20,top:k.top+20,bottom:k.bottom-20}}const s=$('#stage').getBoundingClientRect(),hp=innerWidth<1100,u=s.width/(hp?30:58),[a,b,c,d]=hp?[4.2,25.8,11.2,20]:[24.9,30.7,13.7,31.8];return{left:s.left+a*u,right:s.left+b*u,top:s.top+c*u,bottom:s.top+d*u}};let W=0,H=0,sudut=0,mode='',A,G,C,P,V={x:0,y:0},px=0,py=0,ox=0,oy=0,rot=0,vr=0,sk=1,raf=0,l=0,L=null,depan,punggung,cahaya,bayang;
   const lokal=e=>{const b=el.getBoundingClientRect(),cx=b.left+b.width/2,cy=b.top+b.height/2,dx=e.clientX-cx,dy=e.clientY-cy,c=cos(-sudut),s=sin(-sudut);return{x:dx*c-dy*s+W/2,y:dx*s+dy*c+H/2}};
   const potong=(poly,n,m,arah)=>{const o=[],f=q=>((q[0]-m.x)*n.x+(q[1]-m.y)*n.y)*arah;for(let i=0;i<poly.length;i++){const a=poly[i],b=poly[(i+1)%poly.length],fa=f(a),fb=f(b);if(fa>=0)o.push(a);if(fa*fb<0){const t=fa/(fa-fb);o.push([a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t])}}return o};
   const css=p=>p.length?`polygon(${p.map(q=>q[0].toFixed(1)+'px '+q[1].toFixed(1)+'px').join(',')})`:'polygon(0 0,0 0,0 0)';
@@ -111,7 +113,9 @@ $$('.stk').forEach(el=>{
     cahaya.style.background=`linear-gradient(${deg}deg,#fff ${q(-.7)},#f4f1f4 ${q(-.34)},#fff ${q(-.2)},#d9d3da ${q(-.09)},#a79fab ${q(0)})`;
     return potong(k,n,m,1).length?pos/len:1};
   const lepas=()=>{mode='terbang';rapikan();px=0;py=0;vr=0;sk=1.02;el.style.filter='';ox=G.sx;oy=G.sy};
-  const letak=()=>{el.style.transform=`translate(${el._x||0}px,${el._y||0}px) rotate(${rot}deg) scale(${sk})`};
+  // Stiker sudah dimiringkan lewat CSS, jadi arah geser di layar diputar balik dulu
+  const geser=(x,y)=>{const a=-(parseFloat(getComputedStyle(el).rotate)||0)*PI/180,c=cos(a),s=sin(a);return`translate(${(x*c-y*s).toFixed(2)}px,${(x*s+y*c).toFixed(2)}px)`};
+  const letak=()=>{el.style.transform=`${geser(el._x||0,el._y||0)} rotate(${rot}deg) scale(${sk})`};
   const jalan=t=>{const dt=min(.032,(t-l)/1000||.016);l=t;let hidup=false;
     if(mode==='kelupas'){const k=1-exp(-dt*24);P.x+=(P.tx-P.x)*k;P.y+=(P.ty-P.y)*k;const m=lipat();if(m>.86)lepas();hidup=true}
     else if(mode==='balik'){V.x+=((A.x-P.x)*170-V.x*17)*dt;V.y+=((A.y-P.y)*170-V.y*17)*dt;P.x+=V.x*dt;P.y+=V.y*dt;const da=(P.x-A.x)*(C.x-A.x)+(P.y-A.y)*(C.y-A.y);if(da<=0||hypot(P.x-A.x,P.y-A.y)<1.5){mode='';rapikan();el.classList.remove('aktif')}else{lipat();hidup=true}}
@@ -122,15 +126,18 @@ $$('.stk').forEach(el=>{
   const mulai=e=>{W=el.offsetWidth;H=el.offsetHeight;sudut=(parseFloat(getComputedStyle(el).rotate)||0)*PI/180+rot*PI/180;const g=lokal(e);C={x:W/2,y:H/2};let dx=g.x-C.x,dy=g.y-C.y;if(hypot(dx,dy)<W*.06){dx=1;dy=1}const s=min((W/2)/max(.001,abs(dx)),(H/2)/max(.001,abs(dy))),bulat=.93;A={x:C.x+dx*s*bulat,y:C.y+dy*s*bulat};G={x:g.x,y:g.y,sx:e.clientX,sy:e.clientY};P={x:A.x,y:A.y,tx:A.x,ty:A.y}};
   el.addEventListener('pointerenter',e=>{if(e.pointerType!=='mouse'||mode||calm)return;mulai(e);siap();const d=hypot(C.x-A.x,C.y-A.y);P.tx=A.x+(C.x-A.x)/d*W*.2;P.ty=A.y+(C.y-A.y)/d*W*.2;mode='kelupas';el.intip=true;go()});
   el.addEventListener('pointerleave',()=>{if(el.intip&&mode==='kelupas'&&!el.pegang){el.intip=false;V={x:0,y:0};mode='balik';go()}});
-  el.addEventListener('pointerdown',e=>{el.setPointerCapture(e.pointerId);el.pegang=true;el.intip=false;const lama=mode==='kelupas'?{x:P.x,y:P.y,A}:null;if(mode!=='terbang'){if(!lama){mulai(e)}else{const g=lokal(e);G={x:g.x,y:g.y,sx:e.clientX,sy:e.clientY};G.bx=P.tx;G.by=P.ty}siap();mode='kelupas';P.tx=G.bx??A.x+(C.x-A.x)*.16;P.ty=G.by??A.y+(C.y-A.y)*.16;G.bx=P.tx;G.by=P.ty}el.classList.add('aktif');el.style.zIndex=++tumpuk;go()});
+  el.addEventListener('pointerdown',e=>{el.setPointerCapture(e.pointerId);el.pegang=true;el.parentNode.classList.add('main');el.intip=false;const lama=mode==='kelupas'?{x:P.x,y:P.y,A}:null;if(mode!=='terbang'){if(!lama){mulai(e)}else{const g=lokal(e);G={x:g.x,y:g.y,sx:e.clientX,sy:e.clientY};G.bx=P.tx;G.by=P.ty}siap();mode='kelupas';P.tx=G.bx??A.x+(C.x-A.x)*.16;P.ty=G.by??A.y+(C.y-A.y)*.16;G.bx=P.tx;G.by=P.ty}el.classList.add('aktif');el.style.zIndex=++tumpuk;go()});
   el.addEventListener('pointermove',e=>{if(!el.pegang)return;if(mode==='kelupas'){const c=cos(-sudut),s=sin(-sudut),dx=e.clientX-G.sx,dy=e.clientY-G.sy,qx=dx*c-dy*s,qy=dx*s+dy*c,masuk=qx*(C.x-A.x)+qy*(C.y-A.y),d=hypot(C.x-A.x,C.y-A.y);
       // menarik ke arah luar mengelupas dari sisi seberang
       if(masuk<0&&hypot(qx,qy)>W*.1){const n=hypot(qx,qy);A={x:C.x-qx/n*W*.46,y:C.y-qy/n*H*.46};P={x:A.x,y:A.y,tx:A.x,ty:A.y};G.bx=A.x;G.by=A.y}
       P.tx=G.bx+qx*1.35;P.ty=G.by+qy*1.35}
     else if(mode==='terbang'){el._x=(el._x||0)+e.clientX-ox;el._y=(el._y||0)+e.clientY-oy;vr+=(e.clientX-ox)*.9;ox=e.clientX;oy=e.clientY}});
   const up=()=>{if(!el.pegang)return;el.pegang=false;if(mode==='kelupas'){V={x:0,y:0};mode='balik'}else if(mode==='terbang'){alam.style.filter='';V={x:-3.5,y:0};mode='tempel';
-      const b=el.getBoundingClientRect(),k=kaki.getBoundingClientRect(),cx=b.left+b.width/2,cy=b.top+b.height/2;if(cx<k.left+20)el._x+=k.left+20-cx;if(cx>k.right-20)el._x-=cx-k.right+20;if(cy<k.top+20)el._y+=k.top+20-cy;if(cy>k.bottom-20)el._y-=cy-k.bottom+20}go()};
+      const b=el.getBoundingClientRect(),k=batas(),cx=b.left+b.width/2,cy=b.top+b.height/2,x0=el._x,y0=el._y;if(cx<k.left)el._x+=k.left-cx;if(cx>k.right)el._x-=cx-k.right;if(cy<k.top)el._y+=k.top-cy;if(cy>k.bottom)el._y-=cy-k.bottom;
+      // Dilepas di luar areanya: stiker meluncur kembali ke tepi terdekat
+      const mx=x0-el._x,my=y0-el._y;if(!calm&&hypot(mx,my)>4)el.animate([{translate:`calc(${gsr} + ${mx}px) calc(${gsr} + ${my}px)`},{translate:`${gsr} ${gsr}`}],{duration:380,easing:'cubic-bezier(.2,.8,.2,1)'})}
+    el.parentNode.classList.toggle('main',$$('.stk',el.parentNode).some(x=>x.pegang));go()};
   el.addEventListener('pointerup',up);el.addEventListener('pointercancel',up);
-  el.pulang=()=>{const x=el._x||0,y=el._y||0;el._x=el._y=0;rot=0;sk=1;letak();if(!calm)el.animate([{transform:`translate(${x}px,${y}px)`},{transform:'none'}],{duration:700,easing:'cubic-bezier(.2,.9,.2,1)'})}});
-$('#rapi')?.addEventListener('click',()=>$$('.stk').forEach(e=>e.pulang()));
+  el.pulang=()=>{const x=el._x||0,y=el._y||0;el._x=el._y=0;rot=0;sk=1;letak();if(!calm)el.animate([{transform:geser(x,y)},{transform:'none'}],{duration:700,easing:'cubic-bezier(.2,.9,.2,1)'})}});
+$('#rapi')?.addEventListener('click',()=>$$('.stk:not(.sl)').forEach(e=>e.pulang()));
 }

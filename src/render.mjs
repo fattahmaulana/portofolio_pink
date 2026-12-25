@@ -1,5 +1,6 @@
 // Menyusun seluruh halaman dari content/site.json.
 // Berkas ini dipakai dua kali: saat build di Vercel dan saat pratinjau di halaman admin.
+import {STIKER_LAPTOP} from './skema.mjs';
 import {ikon} from './ikon.mjs';
 import {HURUF} from './huruf.mjs';
 
@@ -32,6 +33,9 @@ export const rapih=v=>{v=String(v??'').replace(/\s+/g,' ').trim();if(!/[A-Z]{4}/
   return v.split(' ').map((k,i)=>{const h=k.replace(/[^A-Z]/g,'');if(!h||SINGKAT.has(h)||/^[IVX]+$/.test(h)||/^D$/.test(h)||h.length<6&&!/[AIUEO]/.test(h))return k;const l=k.toLowerCase();return i&&KECIL.has(l)?l:l.replace(/[a-z]/,c=>c.toUpperCase())}).join(' ').replace(/-([a-z])/g,(m,c)=>'-'+c.toUpperCase())};
 const rentang=v=>esc(String(v??'').replace(/(\d{4})\s*[-\u2013\u2014]\s*/g,'$1 - ').trim());
 const lini=(a,ik)=>`<ol class="lini">${a.map(p=>`<li><span class="ubin">${ikon(ik)}</span><div><b>${esc(rapih(p.tempat))}</b>${p.bidang?`<span>${esc(rapih(p.bidang))}</span>`:''}${p.tahun?`<small>${rentang(p.tahun)}</small>`:''}</div></li>`).join('')}</ol>`;
+// Letak stiker di tutup laptop, dalam satuan panggung
+const DI_LAPTOP=[[25.3,28.2,-9],[30.4,28.3,10],[25.4,31.6,8],[30.6,31.7,-10],[30.7,14.1,12],[24.9,13.9,-10],[24.8,21,9],[31.2,20.6,-6]],
+ DI_LAPTOP_HP=[[5.2,12.7,-9],[25,12.9,10],[8.9,16.6,8],[21.3,16.8,12],[4.9,18.6,-12],[25.4,18.8,-8],[9.6,11.9,9],[20.8,12,-5]];
 function tentang(d){const p=d.profil,foto=gambar(p.foto),fakta=[['lokasi','Lokasi',p.lokasi],['tas','Status',p.status]].filter(x=>x[2]);
   const hal=[
     ['profil','Profil',`<h3 class="nm">${esc(rapih(p.nama))}</h3><p class="pr">${esc(p.peran)}</p><p class="bio">${esc(p.bio)}</p>${fakta.length?`<ul class="fakta">${fakta.map(([i,a,b])=>`<li><span class="ubin">${ikon(i)}</span><div><small>${a}</small><b>${esc(b)}</b></div></li>`).join('')}</ul>`:''}${d.sosial?.length?`<ul class="kanal">${d.sosial.map(s=>`<li><a href="${url(s.url)}"${luar(s.url)}>${ikon(s.jenis)}${esc(s.label)}</a></li>`).join('')}</ul>`:''}`],
@@ -41,12 +45,12 @@ function tentang(d){const p=d.profil,foto=gambar(p.foto),fakta=[['lokasi','Lokas
   const nama=esc(rapih(p.nama));
   return `<section id="tentang" aria-label="Tentang saya">
   <div class="stage" id="stage">
-    <picture><source media="(max-width:600px)" srcset="img/piknik-ponsel.webp"><source media="(max-width:1099px)" srcset="img/piknik-tinggi.webp"><img class="bg" srcset="img/piknik-lebar-s.webp 1360w, img/piknik-lebar.webp 2048w" sizes="100vw" src="img/piknik-lebar-s.webp" alt="Kain piknik kotak pink di atas rumput, dengan laptop aluminium pink yang terbuka, kamera digital, stroberi, dan kue hati" decoding="async" fetchpriority="low"></picture>
-    <div class="map" id="map">${hal.map((h,i)=>{const n=hal[(i+1)%hal.length];return `
+    <picture><source media="(max-width:600px)" srcset="img/piknik-ponsel.webp"><source media="(max-width:1099px)" srcset="img/piknik-tinggi.webp"><img class="bg" srcset="img/piknik-lebar-s.webp 1360w, img/piknik-lebar.webp 2048w" sizes="100vw" src="img/piknik-lebar-s.webp" alt="Kain piknik kotak pink di atas rumput, dengan laptop aluminium pink, kamera digital, stroberi, dan kue hati" decoding="async" fetchpriority="low"></picture>
+    <div class="stiker-laptop" id="stikerLaptop">${(d.stikerLaptop??STIKER_LAPTOP).filter(gambar).slice(0,8).map((s,i)=>{const[x,y,r]=DI_LAPTOP[i],[mx,my]=DI_LAPTOP_HP[i];return `<div class="stk sl" role="img" aria-label="Stiker di laptop, tarik untuk mengelupas" style="--x:${x};--y:${y};--mx:${mx};--my:${my};--r:${r}deg"><img src="${gambar(s)}" alt="" draggable="false"></div>`}).join('')}</div>
+    <div class="map" id="map">${hal.map((h,i)=>`
       <article class="berkas k-${h[0]}${i?'':' aktif'}" style="--i:${i};--d:${i}"><picture><source media="(max-width:1099px)" srcset="img/arsip-tinggi-${h[0]}-${i}.webp"><img class="am" src="img/arsip-lebar-${h[0]}-${i}.webp" alt="" draggable="false" decoding="async"></picture>
         <button type="button" class="lab" aria-expanded="${!i}" aria-controls="h-${h[0]}">${h[1]}</button>
-        <div class="hal" id="h-${h[0]}"${i?' inert':''}><img class="klip" src="img/klip.webp" alt="" loading="lazy" draggable="false"><div class="isi-hal">${h[2]}</div>
-          ${hal.length>1?`<div class="kaki-hal"><span class="titik" aria-hidden="true">${hal.map((_,k)=>`<i${k===i?' class="on"':''}></i>`).join('')}</span><button type="button" class="berikut">${i===hal.length-1?'Kembali ke':'Lanjut ke'} ${n[1]}${ikon('kanan')}</button></div>`:''}</div></article>`}).join('')}
+        <div class="hal" id="h-${h[0]}"${i?' inert':''}><img class="klip" src="img/klip.webp" alt="" loading="lazy" draggable="false"><div class="isi-hal">${h[2]}</div></div></article>`).join('')}
     </div>
     <svg class="tali" id="tali" aria-hidden="true"><g></g></svg><span id="tempat3d" hidden></span>
     <div class="gantung" id="gantung"><div class="kg" id="kg" role="button" tabindex="0" aria-label="Kartu nama ${nama}. Tarik untuk mengayun, ketuk untuk membalik."><div class="kg3">
