@@ -25,19 +25,25 @@ function pembuka(d){return `<section class="hero" id="beranda">
   <canvas id="scene" role="img" aria-label="Huruf 3D pink bertuliskan portofolio di padang rumput yang bergoyang"></canvas>
 </section>`}
 
-const baris=(l,x)=>`<div class="br"><dt>${l}</dt><dd>${x}</dd></div>`;
-const riwayat=(l,a)=>a?.length?baris(l,a.map(p=>`<div class="rw"><b>${esc(p.tempat)}</b><span>${esc(p.bidang)}${p.tahun?`<i>${esc(p.tahun)}</i>`:''}</span></div>`).join('')):'';
-function tentang(d){const p=d.profil,foto=gambar(p.foto);
+// Teks yang diketik HURUF BESAR semua dirapikan saat ditampilkan. Singkatan tetap besar, data aslinya tidak diubah.
+const SINGKAT=new Set('SMA SMK SMP MAN SMKN SMAN SD MI MTS IPA IPS PLN ULP UPT UPTD PSDM BEM UKM DPM HMJ PT CV BUMN BUMD UMKM UI UX IT AI HTML CSS SQL ERP SAP MYOB BNSP TOEFL HSK DKI DIY KKN PKL'.split(' ')),KECIL=new Set('dan di ke dari untuk yang pada of and the in'.split(' '));
+export const rapih=v=>{v=String(v??'').replace(/\s+/g,' ').trim();if(!/[A-Z]{4}/.test(v)||/[a-z]/.test(v))return v;
+  return v.split(' ').map((k,i)=>{const h=k.replace(/[^A-Z]/g,'');if(!h||SINGKAT.has(h)||/^[IVX]+$/.test(h)||/^D$/.test(h)||h.length<6&&!/[AIUEO]/.test(h))return k;const l=k.toLowerCase();return i&&KECIL.has(l)?l:l.replace(/[a-z]/,c=>c.toUpperCase())}).join(' ').replace(/-([a-z])/g,(m,c)=>'-'+c.toUpperCase())};
+const rentang=v=>esc(String(v??'').replace(/(\d{4})\s*[-\u2013\u2014]\s*/g,'$1 - ').trim());
+const GANJAL='<i class="ganjal" aria-hidden="true"></i><i class="ganjal catat" aria-hidden="true"></i>';
+const lini=a=>`<ol class="lini">${a.map(p=>`<li>${p.tahun?`<small>${rentang(p.tahun)}</small>`:''}<b>${esc(rapih(p.tempat))}</b>${p.bidang?`<span>${esc(rapih(p.bidang))}</span>`:''}</li>`).join('')}</ol>`;
+function tentang(d){const p=d.profil,foto=gambar(p.foto),fakta=[['lokasi','Lokasi',p.lokasi],['tas','Status',p.status]].filter(x=>x[2]);
   const hal=[
-    ['profil','Profil',`${foto?`<img class="pasfoto" src="${foto}" alt="Foto ${esc(p.nama)}">`:''}<p class="nm">${esc(p.nama)}</p><p class="pr">${esc(p.peran)}</p><dl>${baris('Halo',`<p>${esc(p.bio)}</p>`)}${p.lokasi?baris('Lokasi',esc(p.lokasi)):''}${p.status?baris('Status',esc(p.status)):''}${d.sosial?.length?baris('Sosial',sosial(d)):''}</dl>`],
-    ['pendidikan','Pendidikan',`<dl>${riwayat('Pendidikan',d.pendidikan)}${riwayat('Pengalaman',d.pengalaman)}</dl>`],
-    ['keahlian','Keahlian',`<dl>${(d.keahlian||[]).map(k=>baris(esc(k.nama),`<ul class="alat">${(k.isi||[]).map(i=>`<li>${esc(i)}</li>`).join('')}</ul>`)).join('')}</dl>`]];
+    ['profil','Profil',`<div class="kepl">${foto?`<img class="pasfoto" src="${foto}" alt="Foto ${esc(p.nama)}">`:''}<h3 class="nm">${esc(rapih(p.nama))}</h3><p class="pr">${esc(p.peran)}</p></div><p class="bio">${esc(p.bio)}</p>${fakta.length?`<ul class="fakta">${fakta.map(([i,a,b])=>`<li>${ikon(i)}<span class="sr">${a}: </span>${esc(b)}</li>`).join('')}</ul>`:''}${d.sosial?.length?`<ul class="kanal">${d.sosial.map(s=>`<li><a href="${url(s.url)}"${luar(s.url)}>${ikon(s.jenis)}${esc(s.label)}</a></li>`).join('')}</ul>`:''}`],
+    ...(d.pendidikan?.length?[['pendidikan','Pendidikan',`<h3>Pendidikan</h3>${lini(d.pendidikan)}`]]:[]),
+    ...(d.pengalaman?.length?[['pengalaman','Pengalaman',`<h3>Pengalaman</h3>${lini(d.pengalaman)}`]]:[]),
+    ...(d.keahlian?.length?[['keahlian','Keahlian',`<h3>Keahlian</h3>${d.keahlian.map(k=>`<div class="grup"><h4>${esc(rapih(k.nama))}</h4><ul class="alat">${(k.isi||[]).map(i=>`<li>${esc(rapih(i))}</li>`).join('')}</ul></div>`).join('')}`]]:[])];
   return `<section id="tentang" aria-label="Tentang saya">
   <div class="stage" id="stage">
     <picture><source media="(max-width:600px)" srcset="img/piknik-ponsel.webp"><source media="(max-width:1099px)" srcset="img/piknik-tinggi.webp"><img class="bg" srcset="img/piknik-lebar-s.webp 1360w, img/piknik-lebar.webp 2048w" sizes="100vw" src="img/piknik-lebar-s.webp" alt="Kain piknik kotak pink di atas rumput, dengan map kertas, kamera digital pink, stroberi, dan kue hati" decoding="async" fetchpriority="low"></picture>
     <div class="paper">
       <div class="tabs" role="tablist" aria-label="Tentang saya">${hal.map((h,i)=>`<button role="tab" type="button" id="t-${h[0]}" aria-controls="h-${h[0]}" aria-selected="${!i}"${i?' tabindex="-1"':''}>${h[1]}</button>`).join('')}</div>
-      <img class="jepit" id="jepit" alt="" loading="lazy"><div class="lembar" id="lembar">${hal.map((h,i)=>`<div class="hal" role="tabpanel" id="h-${h[0]}" aria-labelledby="t-${h[0]}"${i?' hidden':''}>${h[2]}</div>`).join('')}</div>
+      <img class="jepit" id="jepit" alt="" loading="lazy"><div class="lembar" id="lembar">${hal.map((h,i)=>`<div class="hal" role="tabpanel" id="h-${h[0]}" aria-labelledby="t-${h[0]}"${i?' hidden':''}>${GANJAL}${h[2]}</div>`).join('')}</div>
       <div class="note"><strong>Tekan kameranya!</strong><span>Tarik sudut foto untuk memutar. Ketuk untuk membalik.</span><button type="button" id="jepret">Jepret</button></div>
     </div>
     <div id="fotos"></div>
