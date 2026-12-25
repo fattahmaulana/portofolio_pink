@@ -13,7 +13,7 @@
   const el=(c,h='')=>{const d=document.createElement('div');d.className=c;d.innerHTML=h;return d};
   function make(){
     const {src,depan:ket,belakang:blk}=FOTO[next++%FOTO.length],n=el('foto','<div class="bay"></div><div class="kartu"><div class="sisi"><div class="isi"><img alt="" draggable="false"><div class="dev"></div></div><span class="ket"></span><div class="kilap"></div><div class="teduh"></div></div><div class="sisi blk"><svg class="ik" viewBox="0 0 24 24"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.760 0-3 .5-4.5 2-1.5-1.5-2.740-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.300 1.5 4.050 3 5.5l7 7Z"/></svg><span></span></div></div>');
-    n.querySelector('img').src=src;n.querySelector('.ket').textContent=ket;n.querySelector('.blk span').textContent=blk;n.tabIndex=0;n.setAttribute('role','button');n.setAttribute('aria-label','Foto '+ket+'. Enter untuk membalik, panah kiri kanan untuk memutar.');
+    n.querySelector('img').src=src;n.querySelector('.ket').textContent=ket;n.style.setProperty('--kd',ket.length>15?.76:1);n.style.setProperty('--kb',blk.length>75?.8:blk.length>45?.9:1);n.querySelector('.blk span').textContent=blk;n.tabIndex=0;n.setAttribute('role','button');n.setAttribute('aria-label','Foto '+ket+'. Enter untuk membalik, panah kiri kanan untuk memutar.');
     const q=c=>n.querySelector(c),f={n,k:q('.kartu'),b:q('.bay'),d:q('.dev'),im:q('img'),g:q('.kilap'),t:q('.teduh'),x:0,y:0,r:0,vx:0,vy:0,vr:0,lift:0,lv:0,flip:0,fl:0,fv:0,tx:0,ty:0,dev:1,pt:new Map(),mode:'free',p:0};
     box.append(n);list.push(f);bind(f);if(list.length>5){const o=list.shift();o.n.style.transition='opacity .5s';o.n.style.opacity=0;setTimeout(()=>o.n.remove(),500)}return f}
   const restack=()=>list.forEach(draw);

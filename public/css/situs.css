@@ -70,15 +70,15 @@ box-shadow:inset 0 1px .5px #ffffff75,inset 0 -1px .5px #ffffff2e,inset 0 0 0 .5
 .isi img{width:100%;height:100%;object-fit:cover;display:block;-webkit-user-drag:none}
 .isi::after{content:"";position:absolute;inset:0;box-shadow:inset 0 0 calc(1.1*var(--u)) #2a0818aa}
 .dev{position:absolute;inset:0;background:linear-gradient(160deg,#cfd6cf,#b9b3a4)}
-.ket{position:absolute;left:0;right:0;bottom:4.4%;text-align:center;font:700 calc(1.05*var(--u))/1 Gaegu,"Comic Sans MS",cursive;color:#6b2145}
+.ket{position:absolute;left:0;right:0;bottom:4.4%;padding:0 5%;text-align:center;text-wrap:balance;font:700 calc(1.05*var(--u)*var(--kd,1))/1 Gaegu,"Comic Sans MS",cursive;color:#6b2145}
 .kilap{position:absolute;inset:0;background:linear-gradient(112deg,#fff0 34%,#ffffff70 46%,#ffffff18 52%,#fff0 62%);background-size:260% 100%;opacity:.75}
 .teduh{position:absolute;left:0;right:0;top:0;background:linear-gradient(#3a0620b0,#3a062075 70%,#3a062000)}
-.blk{transform:rotateY(180deg);display:grid;place-content:center;gap:calc(.5*var(--u));padding:8%;text-align:center;font:700 calc(1.05*var(--u))/1.12 Gaegu,"Comic Sans MS",cursive;color:#6b2145;background:linear-gradient(155deg,#fff8ef,#efe2d6)}
-.blk .ik{width:calc(2*var(--u));height:calc(2*var(--u));margin:auto;color:var(--red)}
+.blk{transform:rotateY(180deg);display:grid;place-content:center;gap:calc(.35*var(--u));padding:7%;text-align:center;text-wrap:balance;font:700 calc(1.05*var(--u)*var(--kb,1))/1.14 Gaegu,"Comic Sans MS",cursive;color:#6b2145;background:linear-gradient(155deg,#fff8ef,#efe2d6)}
+.blk .ik{width:calc(1.5*var(--u));height:calc(1.5*var(--u));margin:auto;color:var(--red)}
 @media(max-width:1099px){
   #tentang{--W:30;--H:90;--cx:0;--cy:-17.2;--cr:-1.7deg;--k:1.24;--pw:10.2}
   .stage{width:min(100%,600px)}
-  .cam{left:11.7593%;top:60.7099%;width:76.4815%;height:17.9938%}.ket,.blk{font-size:calc(1.25*var(--u))}
+  .cam{left:11.7593%;top:60.7099%;width:76.4815%;height:17.9938%}.ket{font-size:calc(1.25*var(--u)*var(--kd,1))}.blk{font-size:calc(1.25*var(--u)*var(--kb,1))}
 }
 @media(min-width:601px) and (max-width:1099px){.bg{left:50%;right:auto;translate:-50% 0;width:calc(100%*56/30);max-width:none}.buket.a{left:calc(50% - 50vw - 4.5*var(--u))}.buket.b{right:calc(50% - 50vw - 5*var(--u))}}
 @media(max-width:600px){.semak{width:calc(56*var(--u))}}

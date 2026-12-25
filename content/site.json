@@ -1,7 +1,7 @@
 {
   "seo": {
     "judul": "Portofolio Arilla",
-    "deskripsi": "Portofolio web design, social media, dan akuntansi. Lihat project, pendidikan, dan kontak."
+    "deskripsi": "Portofolio Geva Arilla Putriana, lulusan D4 Komputerisasi Akuntansi Polines. Lihat project sistem akuntansi, e-commerce, pengalaman, dan kontak."
   },
   "profil": {
     "nama": "Geva Arilla Putriana",
@@ -65,7 +65,7 @@
       "nama": "Tools",
       "isi": [
         "Microsoft Office",
-        "Myob",
+        "MYOB",
         "Microsoft Visual Basic"
       ]
     }
@@ -88,21 +88,23 @@
     }
   ],
   "pita": [
+    "Akuntansi",
+    "Sistem informasi",
     "Web design",
-    "Akuntansi"
+    "E-commerce"
   ],
   "kategori": [
     {
       "id": "web-design",
-      "nama": "Dbranjang"
+      "nama": "Sistem akuntansi"
     },
     {
       "id": "akuntansi",
-      "nama": "Warung Geva"
+      "nama": "E-commerce"
     }
   ],
   "projectJudul": "PROJECT",
-  "projectTeks": "",
+  "projectTeks": "Dua sistem berbasis web yang saya rancang dan bangun, dari pencatatan pembelian sampai toko sembako online.",
   "project": [
     {
       "id": "portofolio-pink",
@@ -110,8 +112,8 @@
       "kategori": "web-design",
       "tahun": "2026",
       "peran": "Perencanaan, Design, dan Pengembangan",
-      "ringkas": "Rancang Bangun Sistem Informasi Akuntansi pada Dbranjang Pusat Oleh-oleh Khas Kab. Semarang Subsistem: Pembelian dan Persediaan",
-      "isi": "Project ini bertujuan untuk merancang dan membangun sistem informasi \nakuntansi pembelian dan persediaan pada UMKM Dbranjang. Sistem ini \ndikembangkan untuk menghasilkan laporan yang berasal dari semua transaksi \ndalam pembelian dan laporan berdasarkan pengelolaan persediaan guna \nmeningkatkan efisiensi operasional dan akurasi pengelolaan data transaksi \npada UMKM Dbranjang.",
+      "ringkas": "Sistem pembelian dan persediaan untuk Dbranjang, pusat oleh-oleh khas Kabupaten Semarang.",
+      "isi": "Dbranjang adalah UMKM yang menjual oleh-oleh khas Kabupaten Semarang. Saya merancang dan membangun sistem informasi akuntansi untuk dua subsistemnya, yaitu pembelian dan persediaan.\n\nSistem ini mencatat transaksi pembelian dan pengelolaan persediaan, lalu mengolahnya menjadi laporan.\n\nTujuannya agar operasional Dbranjang lebih efisien dan data transaksinya lebih akurat.",
       "sampul": "uploads/media-generation-jadikan-gambar-1-sepert-ac288e0dc3.webp",
       "galeri": [],
       "alat": [
@@ -129,14 +131,14 @@
       "kategori": "akuntansi",
       "tahun": "2026",
       "peran": "Perencanaan, Design, dan Pengembangan",
-      "ringkas": "",
-      "isi": "Warung Geva adalah toko kelontong berbasis e-commerce yang menyediakan \nberbagai macam kebutuhan pokok sehari-hari atau sembako dengan konsep \nmodern. Dengan memanfaatkan teknologi e-commerce melalui platform CodeIgniter, \nWarung Geva mengelola sistem penjualan, stok barang, dan pelaporan transaksi \nsecara efisien. Warung Geva juga menyesuaikan desain situs web toko agar \nmenarik, responsif, dan ramah pengguna, terutama bagi kalangan masyarakat yang \nmulai beralih berbelanja kebutuhan pokok secara daring.",
+      "ringkas": "Toko sembako online dengan pengelolaan penjualan, stok, dan laporan transaksi.",
+      "isi": "Warung Geva adalah toko kelontong berbasis e-commerce. Toko ini menyediakan kebutuhan pokok sehari-hari dengan konsep modern.\n\nSaya membangunnya dengan CodeIgniter. Sistemnya mengelola penjualan, stok barang, dan laporan transaksi di satu tempat.\n\nTampilannya saya buat menarik, responsif, dan mudah dipakai, terutama untuk masyarakat yang mulai belanja kebutuhan pokok secara online.",
       "sampul": "uploads/laptop-modern-di-latar-merah-muda-4aef687691.webp",
       "galeri": [],
       "alat": [
         "CodeIgniter",
         "Visual Studio Code",
-        "MySql",
+        "MySQL",
         "Web Browser"
       ],
       "tautan": [],
@@ -147,27 +149,27 @@
     {
       "src": "uploads/c2dbfdd5-6bd5-4719-bc30-218e7fc9cb95-b8aaedb2c7.webp",
       "depan": "Panitia Seminar Nasional GMB",
-      "belakang": "Foto contoh. Tulis cerita fotomu di sini."
+      "belakang": "Bersama panitia Seminar Nasional GMB. Kami kompak dengan seragam biru tua dan tanda pengenal."
     },
     {
       "src": "uploads/2471e22f-e153-4618-863d-14d012fc0a1d-17dd5c9680.webp",
       "depan": "Dirigen SAMBA 2023",
-      "belakang": "Foto contoh. Kapan foto ini diambil?"
+      "belakang": "Saya berdiri di panggung dan memimpin satu ruangan bernyanyi. Liriknya tampil di layar besar."
     },
     {
       "src": "uploads/e58fd7da-aeef-48ae-abeb-60d4ac6fe18b-616f763649.webp",
-      "depan": "Sambut Mahasiwa Baru IMAKEN",
-      "belakang": "Foto contoh. Siapa yang ada di sana?"
+      "depan": "Sambut Mahasiswa Baru IMAKEN",
+      "belakang": "Gathering Ikatan Mahasiswa Kendal Polines. Senang bisa menyambut teman baru dari kampung halaman."
     },
     {
       "src": "uploads/polines-mengajar-81ec37a245.webp",
       "depan": "Polines Mengajar",
-      "belakang": ""
+      "belakang": "Saya ikut mengajar sebagai relawan. Foto ini penuh dengan senyum adik-adik dan teman satu tim."
     },
     {
       "src": "uploads/0f8d27d1-277c-4ca3-951c-a5acc2482853-29110f4c23.webp",
       "depan": "Sidang Tugas Akhir",
-      "belakang": "Foto contoh. Ceritakan benda kesukaanmu."
+      "belakang": "Hari sidang tugas akhir di Polines. Satu langkah penting sebelum saya lulus D4."
     }
   ],
   "footer": {
