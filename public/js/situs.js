@@ -1,4 +1,4 @@
-{ /* Interaksi umum: gulir halus, navigasi kaca, tab kertas, project, stiker */
+{ /* Interaksi umum: gulir halus, navigasi kaca, project, stiker */
 const $=(q,e=document)=>e.querySelector(q),$$=(q,e=document)=>[...e.querySelectorAll(q)];
 const calm=matchMedia('(prefers-reduced-motion:reduce)').matches,{sin,cos,exp,hypot,min,max,abs,atan2,PI}=Math;
 
@@ -24,34 +24,6 @@ document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');i
   P.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse'){buka=true;set(false)}});P.addEventListener('pointerleave',()=>{buka=false;diam()});
   P.addEventListener('focusin',e=>{if(e.target!==notch)return;});links.forEach(a=>{a.addEventListener('pointerenter',()=>lensa(a));a.addEventListener('focus',()=>{set(false);lensa(a)})});
   notch.tabIndex=-1;ukur();document.fonts?.ready.then(()=>{ukur();diam()});addEventListener('resize',ukur);atur()}
-
-/* ---------- Tab di kertas ----------
-   Kertas dibagi menjadi ruas tipis. Ujung bawah terangkat lebih dulu dan sisanya menyusul,
-   jadi lembarnya melengkung seperti kertas pada papan jepit. */
-{const T=$$('.tabs button'),L=$('#lembar'),K=L.parentNode,jepit=$('#jepit');let main=null;
-  const siapJepit=()=>{if(!jepit.getAttribute('src'))jepit.src=matchMedia('(max-width:1099px)').matches?'img/jepit-tinggi.webp':'img/jepit-lebar.webp'};
-  K.addEventListener('pointerenter',siapJepit,{once:true});matchMedia('(max-width:1099px)').addEventListener?.('change',()=>{if(jepit.getAttribute('src')){jepit.removeAttribute('src');siapJepit()}});
-  const halaus=x=>x<=0?0:x>=1?1:x*x*(3-2*x);
-  function balik(hal,arah,usai){
-    siapJepit();const H=L.offsetHeight,N=innerWidth<1100?18:30,h=H/N,w=document.createElement('div'),dlm=document.createElement('div'),by=document.createElement('div'),R=[];
-    w.className='lipat';by.className='bayang';w.append(dlm);
-    for(let i=0;i<N;i++){const s=document.createElement('div'),m=document.createElement('div'),b=document.createElement('div'),g1=document.createElement('s'),g2=document.createElement('s'),c=document.createElement('div');s.className='ruas';s.style.cssText=`height:${h+1}px;--y:${i*h}px`;m.className='muka';b.className='balikan';c.className='isi-r';c.style.height=H+'px';
-      const k=hal.cloneNode(true);k.hidden=false;k.removeAttribute('id');k.removeAttribute('role');$$('[id]',k).forEach(x=>x.removeAttribute('id'));c.append(k);m.append(c,g1);b.append(g2);s.append(m,b);dlm.append(s);R.push([s,g1,g2])}
-    K.append(by,w);K.classList.add('membalik');
-    const gambar=t=>{let y=0,z=0,naik=0,sentuh=H;const ay=sin(t*PI);
-      for(let i=0;i<N;i++){const u=i/(N-1),d=halaus(t*1.62-(1-u)*.62),f=(d*176+sin(u*4.2+t*7)*5*ay*u)*PI/180,cf=cos(f),sf=sin(f),[s,g1,g2]=R[i];
-        s.style.transform=`translate3d(0,${y.toFixed(2)}px,${z.toFixed(2)}px) rotateX(${(f*180/PI).toFixed(2)}deg)`;
-        const k=(.56*sf+.6*cf)/.6;g1.style.opacity=max(0,min(.55,(1-k)*.42)).toFixed(3);g2.style.opacity=max(0,min(.3,.03+(1+k)*.13)).toFixed(3);
-        if(d>.02&&sentuh===H)sentuh=y;y+=h*cf;z+=h*sf;naik=max(naik,z)}
-      dlm.style.transform=`rotate(${(-1.7*ay).toFixed(2)}deg)`;by.style.top=max(0,sentuh-H*.03)+'px';by.style.height=min(H-max(0,sentuh-H*.03),naik*.95)+'px';by.style.opacity=min(1,naik/(H*.22))*(t>.8?max(0,(1-t)/.2):1);
-      w.style.opacity=t>.84?max(0,1-(t-.84)/.14):1};
-    const lama=innerWidth<1100?900:1020,t0=performance.now();let id=0;const beres=()=>{cancelAnimationFrame(id);w.remove();by.remove();K.classList.remove('membalik');main=null;usai?.()};
-    const f=t=>{const k=min(1,(t-t0)/lama),q=k<.5?2*k*k:1-(-2*k+2)**2/2;gambar(arah>0?q:1-q);k<1?id=requestAnimationFrame(f):beres()};gambar(arah>0?0:1);id=requestAnimationFrame(f);main=beres}
-  const buka=(i,fokus)=>{const lalu=T.findIndex(b=>b.getAttribute('aria-selected')==='true');if(i===lalu)return;main?.();
-    const P=T.map(b=>document.getElementById(b.getAttribute('aria-controls')));T.forEach((b,k)=>{b.setAttribute('aria-selected',k===i);b.tabIndex=k===i?0:-1});if(fokus)T[i].focus();P[i].scrollTop=0;
-    const tukar=()=>P.forEach((h,k)=>h.hidden=k!==i);if(calm)return tukar();
-    if(i>lalu){balik(P[lalu],1);tukar()}else balik(P[i],-1,tukar)};
-  T.forEach((b,i)=>{b.addEventListener('click',()=>buka(i));b.addEventListener('keydown',e=>{const d={ArrowRight:1,ArrowLeft:-1}[e.key];if(d){e.preventDefault();e.stopPropagation();buka((i+d+T.length)%T.length,true)}})})}
 
 /* ---------- Saring project ---------- */
 {const S=$('.saring'),G=$('#grid');if(S&&G){const B=$$('button',S),K=$$('.kp',G),ln=$('.lensa',S),pola=[7,5,5,7];
