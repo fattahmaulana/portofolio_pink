@@ -1,66 +1,151 @@
-# Portofolio pink
+# Portofolio Pink
 
-Situs portofolio 3D dengan halaman admin. Tidak memakai database. Semua isi disimpan di `content/site.json`, dan foto unggahan disimpan di `public/uploads/`.
+Situs portofolio 3D bertema piknik, lengkap dengan halaman admin. Tidak memakai database.
 
-## Pasang di Vercel
+![Halaman depan dengan rumput 3D dan tulisan Portofolio](docs/pratinjau.webp)
 
-1. Buka [vercel.com/new](https://vercel.com/new), lalu impor repo ini. Biarkan pengaturan build apa adanya.
-2. Buat token GitHub: **Settings > Developer settings > Fine-grained tokens > Generate new token**.
-   - Repository access: pilih repo ini saja.
-   - Permissions: **Contents: Read and write**.
-3. Di Vercel, buka **Settings > Environment Variables**, lalu isi:
+**Lihat situsnya:** [portofolioarilla.vercel.app](https://portofolioarilla.vercel.app)
 
-   | Nama | Isi |
-   |---|---|
-   | `ADMIN_PASSWORD` | Kata sandi admin, minimal 10 karakter |
-   | `GITHUB_TOKEN` | Token dari langkah 2 |
+> Kode dan desain di repo ini tidak bebas dipakai. Baca bagian [Lisensi](#lisensi) dulu.
 
-   Nama repo terbaca otomatis dari Vercel. Isi `GITHUB_REPO` (contoh `fattahmaulana/portofolio_pink`) hanya kalau tidak terbaca. `GITHUB_BRANCH` bawaannya `main`.
-4. Jalankan **Redeploy** sekali supaya variabelnya terpakai.
-5. Buka `https://alamat-situsmu/admin`.
+## Daftar isi
 
-## Kalau admin tidak bisa menyimpan
+- [Fitur](#fitur)
+- [Teknologi](#teknologi)
+- [Jalankan di komputer](#jalankan-di-komputer)
+- [Pasang di Vercel](#pasang-di-vercel)
+- [Pakai halaman admin](#pakai-halaman-admin)
+- [Kalau ada masalah](#kalau-ada-masalah)
+- [Isi folder](#isi-folder)
+- [Keamanan](#keamanan)
+- [Lisensi](#lisensi)
 
-Admin memeriksa token setiap kali dibuka dan menampilkan langkah perbaikannya. Penyebab paling sering: token bisa membaca repo, tetapi belum boleh menulis.
+## Fitur
 
-1. Buka [daftar fine-grained token](https://github.com/settings/personal-access-tokens), klik tokenmu, lalu **Edit**.
-2. **Repository access**: pilih *Only select repositories*, lalu pilih repo ini.
-3. **Permissions > Repositories**: tambahkan **Contents**, ubah ke **Read and write**, lalu simpan.
-4. Kembali ke admin dan tekan **Cek lagi**. Token tetap sama, jadi Vercel tidak perlu diubah.
+**Untuk pengunjung**
 
-Kalau kamu membuat token baru, ganti isi `GITHUB_TOKEN` di Vercel lalu jalankan **Redeploy**.
+- Rumput 3D yang bergerak saat disentuh
+- Kartu nama gantung yang bisa ditarik, diayun, dan dibalik
+- Stiker laptop yang bisa dikelupas dan ditempel lagi
+- Map berisi profil, pendidikan, pengalaman, dan keahlian
+- Kamera yang mencetak foto, dengan cerita di baliknya
+- Project dengan filter kategori dan halaman detail
+- Tampilan yang menyesuaikan ponsel, tablet, dan laptop
 
-## Cara kerja admin
+**Untuk pemilik**
 
-Tombol **Simpan dan terbitkan** membuat satu commit di repo ini. Vercel melihat commit itu dan menerbitkan ulang situs, biasanya kurang dari dua menit. Riwayat perubahan tersimpan di GitHub, jadi isi lama bisa dikembalikan.
+- Halaman admin untuk mengubah semua isi, foto, project, dan stiker
+- Pratinjau langsung sebelum disimpan
+- Riwayat perubahan di GitHub, jadi isi lama bisa dikembalikan
 
-Yang bisa diubah: profil dan foto, pendidikan, pengalaman, keahlian, media sosial, project beserta gambar dan tautan, kategori, pita berjalan, foto kamera, kata penutup, stiker, dan teks pencarian Google.
+## Teknologi
 
-Repo ini publik, jadi semua isi dan foto yang disimpan bisa dilihat orang lain di GitHub. Jangan unggah data rahasia klien.
+| Bagian | Yang dipakai |
+|---|---|
+| Halaman | HTML, CSS, dan JavaScript tanpa framework |
+| 3D di browser | Three.js |
+| Gambar 3D | Blender |
+| Admin | Vercel Functions dan GitHub API |
+| Penyimpanan | Berkas JSON di repo ini |
+| Hosting | Vercel |
 
 ## Jalankan di komputer
 
-Butuh Node.js 22. Tidak ada paket yang perlu dipasang.
+Kamu butuh [Node.js 22](https://nodejs.org). Tidak ada paket yang perlu dipasang.
 
 ```bash
 npm run dev
 ```
 
-Situs terbuka di `http://localhost:3000` dan admin di `http://localhost:3000/admin/`. Kata sandi lokalnya `piknik-lokal`. Di mode ini perubahan langsung ditulis ke berkas.
+| Halaman | Alamat |
+|---|---|
+| Situs | `http://localhost:3000` |
+| Admin | `http://localhost:3000/admin/` |
+
+Kata sandi admin di komputer adalah `piknik-lokal`. Kata sandi ini tidak berlaku di situs yang sudah tayang.
+
+Di mode ini, perubahan dari admin langsung ditulis ke berkas di komputermu.
+
+## Pasang di Vercel
+
+**1. Impor repo**
+
+Buka [vercel.com/new](https://vercel.com/new), lalu pilih repo ini. Biarkan pengaturan build apa adanya.
+
+**2. Buat token GitHub**
+
+Buka [halaman token](https://github.com/settings/personal-access-tokens/new), lalu isi:
+
+- **Repository access:** pilih *Only select repositories*, lalu pilih repo ini
+- **Permissions:** tambahkan *Contents*, lalu ubah ke *Read and write*
+
+**3. Isi variabel di Vercel**
+
+Buka **Settings > Environment Variables**.
+
+| Nama | Wajib | Isi |
+|---|---|---|
+| `ADMIN_PASSWORD` | Ya | Kata sandi admin, minimal 10 karakter |
+| `GITHUB_TOKEN` | Ya | Token dari langkah 2 |
+| `GITHUB_REPO` | Tidak | Contoh: `fattahmaulana/portofolio_pink`. Isi kalau nama repo tidak terbaca otomatis |
+| `GITHUB_BRANCH` | Tidak | Bawaannya `main` |
+| `SESSION_SECRET` | Tidak | Teks acak untuk mengamankan sesi masuk |
+
+**4. Terbitkan ulang**
+
+Jalankan **Redeploy** sekali supaya variabelnya terpakai. Setelah itu, buka `https://alamat-situsmu/admin`.
+
+## Pakai halaman admin
+
+1. Buka `/admin` dan masuk dengan kata sandimu.
+2. Ubah isi yang kamu mau. Hasilnya terlihat di pratinjau.
+3. Tekan **Simpan dan terbitkan**.
+4. Tunggu sebentar, biasanya kurang dari dua menit, lalu muat ulang situsnya.
+
+Setiap simpanan menjadi satu commit di repo ini. Vercel lalu menerbitkan situsnya lagi.
+
+Kalau admin terbuka lama, muat ulang halamannya sebelum mulai mengubah isi.
+
+## Kalau ada masalah
+
+| Masalah | Solusi |
+|---|---|
+| Muncul "Token tidak punya izin" | Buka [daftar token](https://github.com/settings/personal-access-tokens), klik **Edit**, lalu ubah *Contents* ke *Read and write*. Kembali ke admin dan tekan **Cek lagi** |
+| Token diganti atau kedaluwarsa | Ganti `GITHUB_TOKEN` di Vercel, lalu jalankan **Redeploy** |
+| Tidak bisa masuk ke admin | Pastikan `ADMIN_PASSWORD` minimal 10 karakter, lalu jalankan **Redeploy** |
+| Muncul "Terlalu banyak percobaan" | Tunggu 10 menit, lalu coba lagi |
+| Perubahan belum terlihat | Tunggu dua menit, lalu muat ulang. Cek juga status di menu **Deployments** Vercel |
 
 ## Isi folder
 
-| Folder | Isi |
+| Lokasi | Isi |
 |---|---|
 | `content/site.json` | Semua teks dan daftar |
-| `src/render.mjs` | Susunan HTML halaman |
+| `public/uploads` | Foto yang diunggah lewat admin |
+| `public/img` | Gambar 3D dari Blender |
 | `public/css`, `public/js` | Tampilan dan interaksi |
 | `public/admin` | Halaman admin |
-| `api`, `lib` | Login, unggah, dan simpan |
-| `public/img` | Gambar hasil render Blender |
+| `src` | Penyusun halaman |
+| `api`, `lib` | Masuk, unggah, dan simpan |
+| `build.mjs`, `dev.mjs` | Perintah build dan server lokal |
 
-## Lisensi pihak ketiga
+## Keamanan
 
-- Three.js 0.160: MIT
-- Ikon Lucide: ISC
-- Font Funnel Display, Host Grotesk, Instrument Serif, Gaegu, Pixelify Sans, dan Bagel Fat One (bentuk huruf balon): SIL Open Font License
+- Simpan token dan kata sandi hanya di Vercel. Jangan menulisnya di berkas repo.
+- Kalau repo ini publik, semua isi dan foto bisa dilihat orang lain, termasuk versi lamanya.
+- Jangan mengunggah data rahasia klien. Pakai angka contoh.
+
+## Lisensi
+
+Hak Cipta © 2026 **Fattah Maulana**. Semua hak dilindungi.
+
+| Boleh | Tidak boleh tanpa izin tertulis |
+|---|---|
+| Melihat situsnya | Menyalin atau memakai kode dan desainnya |
+| Membaca kodenya di GitHub | Mengubah lalu menerbitkannya |
+| Membagikan tautan situsnya | Menjualnya sebagai template atau jasa |
+
+- **Data diri dan foto** adalah milik Geva Arilla Putriana dan pemilik foto terkait.
+- **Font, ikon, dan pustaka** memakai lisensi aslinya. Lihat [LISENSI-PIHAK-KETIGA.md](LISENSI-PIHAK-KETIGA.md).
+
+Isi lengkapnya ada di berkas [LICENSE](LICENSE). Mau memakainya atau memesan versi sendiri? Hubungi [@fattahmaulana](https://github.com/fattahmaulana).

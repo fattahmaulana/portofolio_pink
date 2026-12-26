@@ -2,6 +2,8 @@
   "name": "portofolio-pink",
   "version": "1.0.0",
   "private": true,
+  "author": "Fattah Maulana",
+  "license": "SEE LICENSE IN LICENSE",
   "type": "module",
   "scripts": { "build": "node build.mjs", "dev": "node dev.mjs" },
   "engines": { "node": "22.x" }
